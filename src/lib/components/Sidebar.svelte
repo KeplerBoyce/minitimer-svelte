@@ -29,35 +29,44 @@
 <div
   bind:this={sidebarEl}
   data-no-timer
-  class="w-min max-w-[92vw] h-full flex flex-col bg-surface rounded-xl border border-line shadow-xl p-2 pl-4 -translate-x-2.5"
+  class="w-72 sm:w-80 lg:w-full max-w-[92vw] h-full flex flex-col bg-surface rounded-xl border border-line shadow-xl p-2 pl-4 -translate-x-2.5"
 >
   <div class="grow flex flex-col gap-2 min-h-0">
     <SessionBlock />
 
     <div class="grow flex min-h-0">
-      <div class="grow border border-line rounded-lg flex flex-col min-h-0 overflow-hidden">
-        <div class="flex font-bold text-right border-b border-line pr-2 shrink-0">
-          <h3 class="min-w-10 mr-1">
-            #
-          </h3>
-          <h3 class="min-w-20 mr-4">
-            Ao5
-          </h3>
-          <h3 class="min-w-20">
-            Time
-          </h3>
-        </div>
-
-        <div class="overflow-y-auto grow">
-          {#if $session.solves.length > 0}
-            {#each $session.solves as _, i}
-              <ListSolve index={i} />
-            {/each}
-          {:else}
-            <p class="text-center italic">
-              No solves yet!
-            </p>
-          {/if}
+      <div class="grow min-w-0 border border-line rounded-lg flex flex-col min-h-0 overflow-hidden">
+        <div class="overflow-auto grow">
+          <table class="w-full border-separate border-spacing-0 text-right">
+            <thead class="sticky top-0 z-10 bg-surface">
+              <tr class="text-sm sm:text-base">
+                <th class="border-b border-line px-2 py-1 font-bold whitespace-nowrap w-12">
+                  #
+                </th>
+                <th class="border-b border-line px-2 py-1 font-bold whitespace-nowrap">
+                  Ao5
+                </th>
+                <th class="border-b border-line px-2 py-1 pr-3 font-bold whitespace-nowrap">
+                  Time
+                </th>
+              </tr>
+            </thead>
+            {#if $session.solves.length > 0}
+              <tbody class="font-mono tabular-nums text-base">
+                {#each $session.solves as _, i}
+                  <ListSolve index={i} />
+                {/each}
+              </tbody>
+            {:else}
+              <tbody>
+                <tr>
+                  <td colspan="3" class="text-center italic py-3 text-sm opacity-75">
+                    No solves yet!
+                  </td>
+                </tr>
+              </tbody>
+            {/if}
+          </table>
         </div>
       </div>
 

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { addSolve, sidebarOpen, popoverIndex, timerActive } from "$lib/state";
+  import { msToString } from "$lib/helpers";
 
   let {
     touchArea = null,
@@ -240,7 +241,7 @@
 <p
   class={`text-6xl sm:text-7xl font-mono tabular-nums select-none transition-colors ${holding && !stopped ? (ready ? "text-green-500" : "text-red-500") : ""}`}
 >
-  {(((running ? currTime : stopTime) - startTime) / 1000).toFixed(2)}
+  {msToString((running ? currTime : stopTime) - startTime)}
 </p>
 
 {#if running || stopped}

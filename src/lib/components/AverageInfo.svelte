@@ -1,6 +1,6 @@
 <script lang="ts">
   import { session } from "$lib/state";
-  import { avgOfN, getAdjustedTime, msToString, getBPA, getWPA } from "$lib/helpers";
+  import { avgOfN, msToString, getBPA, getWPA } from "$lib/helpers";
 
   const COL_CLASS = "flex flex-col items-center min-w-0 sm:min-w-12";
   const HEADING_CLASS = "font-bold text-xs sm:text-sm";
@@ -23,33 +23,6 @@
     return msToString(wpa);
   };
 
-  const getMo3 = () => {
-    if ($session.solves.length < 3) {
-      return "-";
-    }
-    return msToString($session.solves
-      .slice(0, 3)
-      .map(s => getAdjustedTime(s))
-      .reduce((a, b) => a + b)
-      / 3);
-  };
-
-  const getMo3Diff = () => {
-    if ($session.solves.length < 4) {
-      return undefined;
-    }
-    const prevMo3 = $session.solves
-      .slice(1, 4)
-      .map(s => getAdjustedTime(s))
-      .reduce((a, b) => a + b)
-      / 3;
-    return $session.solves
-      .slice(0, 3)
-      .map(s => getAdjustedTime(s))
-      .reduce((a, b) => a + b)
-      / 3 - prevMo3;
-  };
-
   const getAoN = (n: number) => {
     const aoN = avgOfN($session.solves, 0, n);
     if (aoN === undefined) {
@@ -59,15 +32,21 @@
   };
 
   const getAoNDiff = (n: number) => {
+    const currAoN = avgOfN($session.solves, 0, n);
     const prevAoN = avgOfN($session.solves, 1, n);
-    if (prevAoN === undefined) {
+    if (
+      currAoN === undefined ||
+      prevAoN === undefined ||
+      !Number.isFinite(currAoN) ||
+      !Number.isFinite(prevAoN)
+    ) {
       return undefined;
     }
-    return (avgOfN($session.solves, 0, n) ?? 0) - prevAoN;
+    return Math.floor(currAoN / 10) * 10 - Math.floor(prevAoN / 10) * 10;
   };
 
   const getDiffClass = (diff: number | undefined) => {
-    if (diff === undefined) {
+    if (diff === undefined || diff === 0) {
       return DIFF_BASE_CLASS;
     } else if (diff > 0) {
       return `${DIFF_BASE_CLASS} font-bold text-diff-red`;
@@ -78,6 +57,8 @@
   const getDiffString = (diff: number | undefined) => {
     if (diff === undefined) {
       return "-";
+    } else if (diff === 0) {
+      return "0.00";
     } else if (diff > 0) {
       return `+${msToString(diff)}`;
     }
@@ -112,10 +93,10 @@
         Mo3
       </p>
       <p class={TIME_CLASS}>
-        {getMo3()}
+        {getAoN(3)}
       </p>
-      <p class={getDiffClass(getMo3Diff())}>
-        {getDiffString(getMo3Diff())}
+      <p class={getDiffClass(getAoNDiff(3))}>
+        {getDiffString(getAoNDiff(3))}
       </p>
     </div>
 

@@ -23,7 +23,7 @@
     }
     let str = "New PB ";
     for (let i = 0; i < pbs.length - 1; i++) {
-      str += `getAoNString(pbs[i]), `;
+      str += `${getAoNString(pbs[i])}, `;
     }
     return str + `and ${getAoNString(pbs[pbs.length - 1])}!`;
   }

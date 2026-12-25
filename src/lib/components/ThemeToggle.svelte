@@ -7,7 +7,7 @@
     Dark Mode
   </span>
   <button
-    class={`relative inline-flex items-center w-10 h-5 sm:w-11 sm:h-6 rounded-full p-0.5 transition-colors duration-200 hover:cursor-pointer ${$theme === "dark" ? "bg-sky-500" : "bg-slate-300"}`}
+    class={`relative inline-flex items-center w-10 h-5 sm:w-11 sm:h-6 rounded-full p-0.5 transition-colors duration-200 hover:cursor-pointer ${$theme === "dark" ? "bg-indigo-500" : "bg-zinc-400"}`}
     onclick={(e) => {
       if ($timerActive) return;
       toggleTheme();
@@ -18,7 +18,7 @@
     }}
   >
     <span
-      class={`w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white shadow-sm transition-transform duration-200 ${$theme === "dark" ? "translate-x-5" : "translate-x-0"}`}
+      class={`w-4 h-4 sm:w-5 sm:h-5 rounded-full shadow-sm transition-transform duration-200 ${$theme === "dark" ? "translate-x-5 bg-indigo-300" : "translate-x-0 bg-bg"}`}
     ></span>
   </button>
 </label>

@@ -5,49 +5,17 @@ export const msToString = (ms: number) => {
   if (ms === Infinity) {
     return "DNF";
   }
-  const hours = Math.floor(ms / 3600000);
-  const mins = Math.floor((ms % 3600000) / 60000);
-  const secs = Math.floor((ms % 60000) / 1000);
-  const hundredths = Math.floor((ms % 1000) / 10);
-  
-  let str = "";
-  if (hours) {
-    str += `${hours}:`;
+  const totalCentis = Math.floor(Math.max(0, ms) / 10);
+  const hundredths = totalCentis % 100;
+  const totalSecs = Math.floor(totalCentis / 100);
+  const secs = totalSecs % 60;
+  const mins = Math.floor(totalSecs / 60);
+
+  const hundredthsStr = String(hundredths).padStart(2, "0");
+  if (mins > 0) {
+    return `${mins}:${String(secs).padStart(2, "0")}.${hundredthsStr}`;
   }
-  if (mins) {
-    if (hours) {
-      if (mins > 9) {
-        str += `${mins}:`;
-      } else {
-        str += `0${mins}:`;
-      }
-    } else {
-      str += `${mins}:`;
-    }
-  } else if (hours) {
-    str += "00:";
-  }
-  if (secs) {
-    if (mins || hours) {
-      if (secs > 9) {
-        str += `${secs}.`;
-      } else {
-        str += `0${secs}.`;
-      }
-    } else {
-      str += `${secs}.`;
-    }
-  } else if (mins || hours) {
-    str += "00.";
-  } else {
-    str += "0.";
-  }
-  if (hundredths > 9) {
-    str += `${hundredths}`;
-  } else {
-    str += `0${hundredths}`;
-  }
-  return str;
+  return `${secs}.${hundredthsStr}`;
 }
 
 export const dateToString = (date: Date) => {
@@ -111,16 +79,14 @@ export const getStandardDeviation = (solves: Solve[]) => {
 const removeOutliers = (times: number[]) => {
   const n = times.length;
   const numOutliers = getNumOutliers(n);
-  return times.toSorted((a, b) => a - b).slice(numOutliers, n - 2 * numOutliers + 1);
+  return times.toSorted((a, b) => a - b).slice(numOutliers, n - numOutliers);
 }
 
 const getNumOutliers = (n: number) => {
   if (n <= 3) {
     return 0;
-  } else if (n <= 20) {
-    return 1;
   }
-  return Math.floor(n / 20);
+  return Math.ceil(n * 0.05);
 }
 
 export const getNSolves = (solves: Solve[], index: number, n: number) => {
@@ -137,10 +103,11 @@ export const avgOfN = (solves: Solve[], index: number, n: number) => {
   }
   const windowTimes = window.map(a => getAdjustedTime(a));
   const countedTimes = removeOutliers(windowTimes);
-
-  return Math.floor(countedTimes
-    .reduce((a, b) => a + b)
-    / countedTimes.length);
+  const sum = countedTimes.reduce((a, b) => a + b, 0);
+  if (!Number.isFinite(sum)) {
+    return Infinity;
+  }
+  return Math.floor(sum / countedTimes.length);
 }
 
 export const getAvgInfo = (solves: Solve[], index: number) => {
@@ -156,7 +123,7 @@ export const getPbAvgsOfN = (solves: Solve[], n: number) => {
   let bestSoFar = Infinity;
   for (let i = solves.length - n; i >= 0; i--) {
     const aoN = avgOfN(solves, i, n);
-    if (aoN && aoN < bestSoFar) {
+    if (aoN !== undefined && aoN < bestSoFar) {
       pbs[i] = true;
       bestSoFar = aoN;
     }
@@ -169,7 +136,7 @@ export const getPbAvgOfNSolves = (solves: Solve[], n: number) => {
   let startIndex = undefined;
   for (let i = solves.length - n; i >= 0; i--) {
     const aoN = avgOfN(solves, i, n);
-    if (aoN && aoN < bestSoFar) {
+    if (aoN !== undefined && aoN < bestSoFar) {
       bestSoFar = aoN;
       startIndex = solves.length - i;
     }
@@ -188,21 +155,27 @@ export const getBPA = (solves: Solve[]) => {
   if (solves.length < 4) {
     return undefined;
   }
-  const times = solves.slice(0, 4).map(s => getAdjustedTime(s));
-  const slowest = Math.max(...times);
-  return (times.reduce((a, b) => a + b) - slowest) / 3;
+  const best3 = solves.slice(0, 4).map(s => getAdjustedTime(s)).toSorted((a, b) => a - b).slice(0, 3);
+  const sum = best3.reduce((a, b) => a + b, 0);
+  if (!Number.isFinite(sum)) {
+    return Infinity;
+  }
+  return Math.floor(sum / 3);
 }
 
 export const getWPA = (solves: Solve[]) => {
   if (solves.length < 4) {
     return undefined;
   }
-  const times = solves.slice(0, 4).map(s => getAdjustedTime(s));
-  const fastest = Math.min(...times);
-  return (times.reduce((a, b) => a + b) - fastest) / 3;
+  const worst3 = solves.slice(0, 4).map(s => getAdjustedTime(s)).toSorted((a, b) => a - b).slice(1, 4);
+  const sum = worst3.reduce((a, b) => a + b, 0);
+  if (!Number.isFinite(sum)) {
+    return Infinity;
+  }
+  return Math.floor(sum / 3);
 }
 
-export const MAX_TYPED_TIME_DIGITS = 8;
+export const MAX_TYPED_TIME_DIGITS = 6;
 
 export const normalizeTypedDigits = (raw: string): string => {
   return raw.replace(/\D/g, "").replace(/^0+/, "").slice(0, MAX_TYPED_TIME_DIGITS);
@@ -216,10 +189,7 @@ export const formatTypedDigits = (digits: string): string => {
   if (clean.length <= 4) {
     return `${clean.slice(0, -2)}.${clean.slice(-2)}`;
   }
-  if (clean.length <= 6) {
-    return `${clean.slice(0, -4)}:${clean.slice(-4, -2)}.${clean.slice(-2)}`;
-  }
-  return `${clean.slice(0, -6)}:${clean.slice(-6, -4)}:${clean.slice(-4, -2)}.${clean.slice(-2)}`;
+  return `${clean.slice(0, -4)}:${clean.slice(-4, -2)}.${clean.slice(-2)}`;
 };
 
 export type ParsedTypedTime =
@@ -234,17 +204,13 @@ export const parseTypedDigitsToMs = (digits: string): ParsedTypedTime => {
 
   const hundredths = parseInt(clean.slice(-2), 10);
   const secs = clean.length > 2 ? parseInt(clean.slice(-4, -2), 10) : 0;
-  const mins = clean.length > 4 ? parseInt(clean.slice(-6, -4), 10) : 0;
-  const hours = clean.length > 6 ? parseInt(clean.slice(0, -6), 10) : 0;
+  const mins = clean.length > 4 ? parseInt(clean.slice(0, -4), 10) : 0;
 
   if (clean.length > 4 && secs >= 60) {
     return { valid: false, error: "Seconds must be under 60" };
   }
-  if (clean.length > 6 && mins >= 60) {
-    return { valid: false, error: "Minutes must be under 60" };
-  }
 
-  const ms = ((hours * 60 + mins) * 60 + secs) * 1000 + hundredths * 10;
+  const ms = (mins * 60 + secs) * 1000 + hundredths * 10;
   return {
     valid: true,
     ms,

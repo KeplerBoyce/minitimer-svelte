@@ -40,7 +40,7 @@
       $sidebarOpen
         ? "opacity-100 translate-x-0 pointer-events-auto visible"
         : "opacity-0 -translate-x-4 pointer-events-none invisible"
-    } lg:static lg:z-auto lg:w-72 lg:h-full lg:shrink-0 lg:py-0 lg:opacity-100 lg:translate-none lg:pointer-events-auto lg:visible lg:transition-none`}
+    } lg:static lg:z-auto lg:w-80 lg:h-full lg:shrink-0 lg:py-0 lg:opacity-100 lg:translate-none lg:pointer-events-auto lg:visible lg:transition-none`}
   >
     <Sidebar />
   </div>
@@ -48,7 +48,7 @@
   <!-- Main timer workspace -->
   <div
     bind:this={timerAreaEl}
-    class={`grow min-w-0 w-full lg:min-w-[735px] h-full flex flex-col justify-between items-center px-3 py-2 sm:p-4 lg:p-0 overflow-hidden ${$inputMode === "timer" ? "timer-touch-area" : ""}`}
+    class={`grow min-w-0 w-full lg:min-w-[680px] h-full flex flex-col justify-between items-center px-3 py-2 sm:p-4 lg:p-0 overflow-hidden ${$inputMode === "timer" ? "timer-touch-area" : ""}`}
   >
     <div class="shrink-0 w-full flex flex-col gap-2 sm:gap-3 lg:gap-4 items-center">
       <Scramble />
@@ -70,7 +70,7 @@
   </div>
 
   <!-- Desktop right balance spacer -->
-  <div class="hidden lg:block w-72 h-full shrink"></div>
+  <div class="hidden lg:block w-80 h-full shrink"></div>
 </div>
 
 <!-- Mobile/tablet centered modal for solve details (rendered outside transformed drawer) -->

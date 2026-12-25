@@ -15,11 +15,7 @@
 
   let displayValue = $derived(formatTypedDigits(digits));
   let fontSizeClass = $derived(
-    displayValue.length >= 9
-      ? "text-3xl sm:text-5xl"
-      : displayValue.length >= 7
-        ? "text-4xl sm:text-6xl"
-        : "text-5xl sm:text-7xl"
+    displayValue.length >= 7 ? "text-4xl sm:text-6xl" : "text-5xl sm:text-7xl"
   );
 
   const isOverlayOpen = (): boolean => {

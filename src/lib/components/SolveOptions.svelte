@@ -1,6 +1,6 @@
 <script lang="ts">
   import { session } from "$lib/state";
-  import { msToString, getNSolves, getAdjustedTime, dateToString } from "$lib/helpers";
+  import { msToString, getNSolves, getAdjustedTime, dateToString, avgOfN } from "$lib/helpers";
   import DivideY from "./general/DivideY.svelte";
   import Button from "./general/Button.svelte";
   import type { Solve, AoN } from "$lib/types";
@@ -53,42 +53,22 @@
       };
     }
 
-    let minSoFar = Infinity;
-    let minIndex = 0;
-    let maxSoFar = -Infinity;
-    let maxIndex = 0;
+    const sortedIndices = nSolves
+      .map((s, i) => ({ i, time: getAdjustedTime(s) }))
+      .toSorted((a, b) => a.time - b.time)
+      .map((entry) => entry.i);
 
-    for (let i = 0; i < n; i++) {
-      const time = getAdjustedTime(nSolves[i]);
-      if (time < minSoFar) {
-        minSoFar = time;
-        minIndex = i;
-      }
-      if (time > maxSoFar) {
-        maxSoFar = time;
-        maxIndex = i;
-      }
-    }
-
-    let total = 0;
-    for (let i = 0; i < n; i++) {
-      if (i === minIndex || i === maxIndex) continue;
-      total += getAdjustedTime(nSolves[i]);
-    }
+    const minIndex = sortedIndices[0];
+    const maxIndex = sortedIndices[sortedIndices.length - 1];
+    const avg = avgOfN($session.solves, index, n);
 
     return {
-      average: msToString(total / (n - 2)),
+      average: avg !== undefined ? msToString(avg) : "",
       times: nSolves.map((x: Solve, i: number) => {
         const timeStr = msToString(getAdjustedTime(x));
-        if (i === minIndex || i === maxIndex) {
-          return {
-            time: timeStr,
-            outlier: true,
-          };
-        }
         return {
           time: timeStr,
-          outlier: false,
+          outlier: i === minIndex || i === maxIndex,
         };
       }).reverse()
     };
@@ -135,7 +115,7 @@
           str += `${ao5Times.times[i].time}`;
         }
       }
-      str += ` --- ${$session.solves[index + i].scramble.split('  ').join(' ')}`;
+      str += ` --- ${$session.solves[index + 4 - i].scramble.split('  ').join(' ')}`;
     }
     navigator.clipboard.writeText(str);
   };
@@ -164,7 +144,7 @@
           str += `${ao12Times.times[i].time}`;
         }
       }
-      str += ` --- ${$session.solves[index + i].scramble.split('  ').join(' ')}`;
+      str += ` --- ${$session.solves[index + 11 - i].scramble.split('  ').join(' ')}`;
     }
     navigator.clipboard.writeText(str);
   };

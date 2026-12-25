@@ -20,7 +20,7 @@
     aria-pressed={hasSolves && lastMod === "+2"}
     active={hasSolves && lastMod === "+2"}
     disabled={!hasSolves}
-    class="px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base"
+    class="px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm font-bold"
     onclick={() => togglePenalty("+2")}
     onkeydown={(e) => {
       if (e.key === " ") e.preventDefault();
@@ -33,7 +33,7 @@
     aria-pressed={hasSolves && lastMod === "DNF"}
     active={hasSolves && lastMod === "DNF"}
     disabled={!hasSolves}
-    class="px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base"
+    class="px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm font-bold"
     onclick={() => togglePenalty("DNF")}
     onkeydown={(e) => {
       if (e.key === " ") e.preventDefault();
@@ -47,7 +47,7 @@
     aria-label="Delete previous solve"
     title="Delete previous solve"
     disabled={!hasSolves}
-    class="px-3 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base flex items-center gap-1"
+    class="px-3 py-1.5 sm:px-2 sm:py-1 text-sm font-bold"
     onclick={() => {
       if ($timerActive) return;
       deleteLastSolve();
