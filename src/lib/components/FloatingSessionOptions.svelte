@@ -54,7 +54,7 @@
     </button>
     <Popover open={settingsOpen}>
       <div
-        class="absolute top-1 right-0 lg:left-0 lg:right-auto z-50 w-64 max-w-[calc(100vw-2rem)] bg-white border border-black rounded-lg p-3 sm:p-2 shadow-lg"
+        class="absolute top-1 right-0 lg:left-0 lg:right-auto z-50 w-64 max-w-[calc(100vw-2rem)] bg-surface border border-line rounded-lg p-3 sm:p-2 shadow-lg"
       >
         <SessionOptions
           close={() => {

@@ -22,7 +22,7 @@
       }
     }}>
       {#snippet content(on)}
-        <p class={`px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base ${on ? "bg-purple-300" : "bg-slate-100 hover:bg-purple-100"}`}>
+        <p class={`px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base ${on ? "bg-accent" : "bg-control hover:bg-accent-hover"}`}>
           None
         </p>
       {/snippet}
@@ -36,7 +36,7 @@
       }
     }}>
       {#snippet content(on)}
-        <p class={`px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base ${on ? "bg-purple-300" : "bg-slate-100 hover:bg-purple-100"}`}>
+        <p class={`px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base ${on ? "bg-accent" : "bg-control hover:bg-accent-hover"}`}>
           +2
         </p>
       {/snippet}
@@ -50,7 +50,7 @@
       }
     }}>
       {#snippet content(on)}
-        <p class={`px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base ${on ? "bg-purple-300" : "bg-slate-100 hover:bg-purple-100"}`}>
+        <p class={`px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base ${on ? "bg-accent" : "bg-control hover:bg-accent-hover"}`}>
           DNF
         </p>
       {/snippet}

@@ -27,7 +27,7 @@
 
 <button
   type="button"
-  class="rounded-lg overflow-hidden border border-black touch-manipulation"
+  class="rounded-lg overflow-hidden border border-line touch-manipulation"
   onclick={toggle}
   onkeydown={(e) => {e.preventDefault()}}
 >

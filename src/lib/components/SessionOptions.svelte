@@ -61,7 +61,7 @@
     updateSessionName(inputValue);
   }}
   placeholder="[no name]"
-  class="border border-black rounded-lg px-2 py-1 text-base sm:text-sm w-full"
+  class="border border-line bg-surface rounded-lg px-2 py-1 text-base sm:text-sm w-full"
 >
 
 <h2 class="font-bold text-sm whitespace-nowrap mt-2 mb-1">

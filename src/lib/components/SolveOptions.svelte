@@ -184,7 +184,7 @@
     <button
       type="button"
       aria-label="Close solve details"
-      class="w-7 h-7 shrink-0 flex items-center justify-center rounded-lg border border-black bg-slate-100 active:bg-amber-100 font-bold text-base leading-none touch-manipulation"
+      class="w-7 h-7 shrink-0 flex items-center justify-center rounded-lg border border-line bg-control active:bg-accent-hover font-bold text-base leading-none touch-manipulation"
       onclick={close}
     >
       &times;
@@ -255,7 +255,7 @@
     <div class="flex flex-wrap gap-1.5">
       <button
         type="button"
-        class="whitespace-nowrap font-bold text-sm min-w-20 px-2.5 py-1.5 sm:px-2 sm:py-1 bg-slate-100 hover:bg-amber-100 active:bg-amber-200 border border-black rounded-lg touch-manipulation"
+        class="whitespace-nowrap font-bold text-sm min-w-20 px-2.5 py-1.5 sm:px-2 sm:py-1 bg-control hover:bg-accent-hover active:bg-accent border border-line rounded-lg touch-manipulation"
         onclick={() => {
           copySingleSummary();
           singleCopied = true;
@@ -269,7 +269,7 @@
       {#if ao5Times.average}
         <button
           type="button"
-          class="whitespace-nowrap font-bold text-sm min-w-20 px-2.5 py-1.5 sm:px-2 sm:py-1 bg-slate-100 hover:bg-amber-100 active:bg-amber-200 border border-black rounded-lg touch-manipulation"
+          class="whitespace-nowrap font-bold text-sm min-w-20 px-2.5 py-1.5 sm:px-2 sm:py-1 bg-control hover:bg-accent-hover active:bg-accent border border-line rounded-lg touch-manipulation"
           onclick={() => {
             copyAo5Summary();
             ao5Copied = true;
@@ -284,7 +284,7 @@
       {#if ao12Times.average}
         <button
           type="button"
-          class="whitespace-nowrap font-bold text-sm min-w-20 px-2.5 py-1.5 sm:px-2 sm:py-1 bg-slate-100 hover:bg-amber-100 active:bg-amber-200 border border-black rounded-lg touch-manipulation"
+          class="whitespace-nowrap font-bold text-sm min-w-20 px-2.5 py-1.5 sm:px-2 sm:py-1 bg-control hover:bg-accent-hover active:bg-accent border border-line rounded-lg touch-manipulation"
           onclick={() => {
             copyAo12Summary();
             ao12Copied = true;

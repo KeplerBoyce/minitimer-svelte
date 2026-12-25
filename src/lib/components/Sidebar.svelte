@@ -29,14 +29,14 @@
 <div
   bind:this={sidebarEl}
   data-no-timer
-  class="w-min max-w-[92vw] h-full flex flex-col bg-white rounded-xl border border-black shadow-xl p-2 pl-4 -translate-x-2.5"
+  class="w-min max-w-[92vw] h-full flex flex-col bg-surface rounded-xl border border-line shadow-xl p-2 pl-4 -translate-x-2.5"
 >
   <div class="grow flex flex-col gap-2 min-h-0">
     <SessionBlock />
 
     <div class="grow flex min-h-0">
-      <div class="grow border border-black rounded-lg flex flex-col min-h-0 overflow-hidden">
-        <div class="flex font-bold text-right border-b border-black pr-2 shrink-0">
+      <div class="grow border border-line rounded-lg flex flex-col min-h-0 overflow-hidden">
+        <div class="flex font-bold text-right border-b border-line pr-2 shrink-0">
           <h3 class="min-w-10 mr-1">
             #
           </h3>
@@ -67,7 +67,7 @@
           {@const selectedIndex = $popoverIndex}
           <Popover open={true}>
             <div
-              class="absolute top-0 left-4 min-w-96 bg-white p-2 pt-1 z-[60] rounded-lg border border-black shadow-lg"
+              class="absolute top-0 left-4 min-w-96 bg-surface p-2 pt-1 z-[60] rounded-lg border border-line shadow-lg"
             >
               <SolveOptions
                 index={selectedIndex}

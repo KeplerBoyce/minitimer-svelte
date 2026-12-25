@@ -1,1 +1,1 @@
-<div class="w-full h-px bg-black my-2"></div>
+<div class="w-full h-px bg-line my-2"></div>

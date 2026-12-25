@@ -13,12 +13,12 @@
 
 <HoverPopover>
   {#snippet button()}
-    <div class="w-6 h-6 rounded-full border border-black flex justify-center items-center">
-      <MaterialSymbolsFlagOutline style="color: #ef4444" />
+    <div class="w-6 h-6 rounded-full border border-line flex justify-center items-center">
+      <MaterialSymbolsFlagOutline class="text-red-500" />
     </div>
   {/snippet}
   {#snippet popover()}
-    <div class="absolute top-0 left-7 z-40 bg-white border border-black rounded-lg whitespace-nowrap px-2 font-sans text-base">
+    <div class="absolute top-0 left-7 z-40 bg-surface border border-line rounded-lg whitespace-nowrap px-2 font-sans text-base">
       {#if solve.timeMod === "+2"}
         <p class="text-red-500 font-mono">
           {msToString(solve.time)}+2

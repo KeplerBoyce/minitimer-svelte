@@ -8,7 +8,7 @@
   let stdDev = $derived(getStandardDeviation($session.solves));
 </script>
 
-<div class="flex flex-col border border-black rounded-lg px-2 py-1">
+<div class="flex flex-col border border-line rounded-lg px-2 py-1">
   <h3 class="font-bold text-center mb-1">
     Session Stats
   </h3>

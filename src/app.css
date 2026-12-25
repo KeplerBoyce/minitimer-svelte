@@ -1,11 +1,40 @@
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-html,
-body {
-  overscroll-behavior: none;
-  padding-bottom: env(safe-area-inset-bottom);
+@theme {
+  --color-bg: var(--color-white);
+  --color-surface: var(--color-white);
+  --color-control: var(--color-slate-100);
+  --color-text: var(--color-black);
+  --color-line: var(--color-black);
+  --color-accent: var(--color-indigo-200);
+  --color-accent-hover: var(--color-indigo-100);
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --color-bg: var(--color-slate-900);
+  --color-surface: var(--color-slate-800);
+  --color-control: var(--color-slate-700);
+  --color-text: var(--color-slate-100);
+  --color-line: var(--color-slate-600);
+  --color-accent: var(--color-indigo-800);
+  --color-accent-hover: var(--color-indigo-950);
+}
+
+@layer base {
+  html,
+  body {
+    overscroll-behavior: none;
+    padding-bottom: env(safe-area-inset-bottom);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
 }
 
 .timer-touch-area {

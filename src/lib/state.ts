@@ -52,6 +52,34 @@ export let sidebarOpen = writable<boolean>(false);
 // True while the timer is holding or actively running
 export let timerActive = writable<boolean>(false);
 
+// Theme ("light" | "dark"), synced with <html>.dark and localStorage
+export type Theme = "light" | "dark";
+
+const getInitialTheme = (): Theme => {
+  if (!browser) return "light";
+  if (document.documentElement.classList.contains("dark")) return "dark";
+  const stored = localStorage.getItem("theme");
+  if (stored === "dark" || stored === "light") return stored;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+};
+
+export let theme = writable<Theme>(getInitialTheme());
+
+export const toggleTheme = () => {
+  theme.update((current) => {
+    const next: Theme = current === "dark" ? "light" : "dark";
+    if (browser) {
+      document.documentElement.classList.toggle("dark", next === "dark");
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", next === "dark" ? "#1e293b" : "#ffffff");
+      }
+      localStorage.setItem("theme", next);
+    }
+    return next;
+  });
+};
+
 /* ----- Derived stores ----- */
 export let session = derived([sessions, chosenSession], ([$sessions, $chosenSession]) => {
   return $sessions[$chosenSession];

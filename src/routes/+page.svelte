@@ -75,7 +75,7 @@
       }
     }}
   >
-    <div class="w-full max-w-md max-h-[85dvh] overflow-y-auto bg-white p-3 rounded-xl border border-black shadow-2xl">
+    <div class="w-full max-w-md max-h-[85dvh] overflow-y-auto bg-surface p-3 rounded-xl border border-line shadow-2xl">
       <SolveOptions
         index={selectedIndex}
         isPbSingle={$pbSingles[selectedIndex]}

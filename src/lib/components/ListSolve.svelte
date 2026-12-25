@@ -26,7 +26,7 @@
       e.currentTarget.blur();
     }}
   >
-    <div class={`w-full flex justify-end items-center ${$popoverIndex === index ? "bg-amber-200" : "hover:bg-amber-100 active:bg-amber-100"} font-mono text-right text-lg`}>
+    <div class={`w-full flex justify-end items-center ${$popoverIndex === index ? "bg-accent" : "hover:bg-accent-hover active:bg-accent-hover"} font-mono text-right text-lg`}>
       <p class="min-w-10 text-sm mr-1">
         {$session.solves.length - index}
       </p>
