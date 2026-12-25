@@ -1,6 +1,7 @@
 <script lang="ts">
   import { session, sidebarOpen, popoverIndex, timerActive } from "$lib/state";
   import ThemeToggle from "./ThemeToggle.svelte";
+  import Button from "./general/Button.svelte";
 
   const toggleSidebar = () => {
     if ($timerActive) return;
@@ -15,15 +16,12 @@
   data-no-timer
   class="relative w-full min-h-12 shrink-0 px-3 flex justify-center items-center border-b border-line shadow-md bg-surface z-20"
 >
-  <button
-    type="button"
+  <Button
     aria-label={$sidebarOpen ? "Close solves and stats" : "Open solves and stats"}
     aria-expanded={$sidebarOpen}
-    class={`lg:hidden absolute left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-line text-sm font-bold touch-manipulation ${$sidebarOpen ? "bg-accent" : "bg-control hover:bg-accent-hover"}`}
-    onclick={(e) => {
-      toggleSidebar();
-      e.currentTarget.blur();
-    }}
+    active={$sidebarOpen}
+    class="lg:hidden absolute left-3 flex items-center gap-1.5 px-2.5 py-1 text-sm font-bold"
+    onclick={toggleSidebar}
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -41,7 +39,7 @@
       <line x1="3" y1="18" x2="21" y2="18" />
     </svg>
     <span class="tabular-nums">{$session.solves.length}</span>
-  </button>
+  </Button>
 
   <h1 class="font-bold text-2xl sm:text-3xl select-none">
     MiniTimer

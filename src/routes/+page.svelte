@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { fade, fly } from "svelte/transition";
+  import { cubicOut } from "svelte/easing";
   import AverageInfo from "$lib/components/AverageInfo.svelte";
   import FloatingSessionOptions from "$lib/components/FloatingSessionOptions.svelte";
   import Scramble from "$lib/components/Scramble.svelte";
@@ -22,6 +24,7 @@
   {#if $sidebarOpen}
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <div
+      transition:fade={{ duration: 150 }}
       class="lg:hidden absolute inset-0 z-30 bg-black/40 cursor-default"
       onclick={() => {
         $sidebarOpen = false;
@@ -68,6 +71,7 @@
   <div
     data-solve-modal
     data-no-timer
+    transition:fade={{ duration: 150 }}
     class="lg:hidden fixed inset-0 z-[70] bg-black/40 flex items-center justify-center p-4"
     onclick={(e) => {
       if (e.target === e.currentTarget) {
@@ -75,7 +79,10 @@
       }
     }}
   >
-    <div class="w-full max-w-md max-h-[85dvh] overflow-y-auto bg-surface p-3 rounded-xl border border-line shadow-2xl">
+    <div
+      transition:fly|global={{ y: 8, duration: 150, easing: cubicOut }}
+      class="w-full max-w-md max-h-[85dvh] overflow-y-auto bg-surface p-3 rounded-xl border border-line shadow-2xl"
+    >
       <SolveOptions
         index={selectedIndex}
         isPbSingle={$pbSingles[selectedIndex]}

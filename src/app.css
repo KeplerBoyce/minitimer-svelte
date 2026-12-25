@@ -9,9 +9,9 @@
   --color-line: var(--color-black);
   --color-accent: var(--color-indigo-200);
   --color-accent-hover: var(--color-indigo-100);
+  --color-danger: var(--color-red-200);
+  --color-danger-hover: var(--color-red-100);
   --color-pb: var(--color-sky-500);
-  --color-btn-blue: var(--color-sky-500);
-  --color-btn-red: var(--color-red-500);
   --color-diff-red: var(--color-red-500);
   --color-diff-green: var(--color-emerald-500);
 }
@@ -29,9 +29,9 @@
   --color-line: var(--color-neutral-600);
   --color-accent: var(--color-indigo-600);
   --color-accent-hover: var(--color-indigo-800);
+  --color-danger: var(--color-red-600);
+  --color-danger-hover: var(--color-red-800);
   --color-pb: var(--color-sky-300);
-  --color-btn-blue: var(--color-sky-600);
-  --color-btn-red: var(--color-red-600);
   --color-diff-red: var(--color-red-400);
   --color-diff-green: var(--color-emerald-400);
 }

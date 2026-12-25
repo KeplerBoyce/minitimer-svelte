@@ -1,16 +1,21 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { fly } from "svelte/transition";
+  import { cubicOut } from "svelte/easing";
+  import Button from "./Button.svelte";
 
   let {
     buttonContent, // Content inside of button to open dropdown
     dropdownContent, // Content inside the dropdown menu
     leftSide = false, // True if dropdown expands to left instead of right
     ariaLabel,
+    buttonClass = "",
   }: {
     buttonContent: Snippet<[boolean]>,
     dropdownContent: Snippet<[() => void]>,
     leftSide?: boolean,
     ariaLabel?: string,
+    buttonClass?: string,
   } = $props();
 
   let open = $state(false);
@@ -37,24 +42,25 @@
   data-popover-open={open ? "" : undefined}
   class="flex flex-col"
 >
-  <button
-    type="button"
+  <Button
     aria-label={ariaLabel}
     aria-expanded={open}
-    class="touch-manipulation"
-    onclick={(e) => {
+    active={open}
+    class={buttonClass}
+    onclick={() => {
       open = !open;
-      e.currentTarget.blur();
     }}
   >
     {@render buttonContent(open)}
-  </button>
+  </Button>
   <div class="relative z-50">
     <div class={`min-w-full absolute top-1 ${leftSide ? "right-0" : "left-0"}`}>
       {#if open}
-        {@render dropdownContent(() => {
-          open = false;
-        })}
+        <div transition:fly={{ y: -6, duration: 150, easing: cubicOut }}>
+          {@render dropdownContent(() => {
+            open = false;
+          })}
+        </div>
       {/if}
     </div>
   </div>

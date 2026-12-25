@@ -65,7 +65,7 @@
       <div class="hidden lg:block relative">
         {#if $popoverIndex !== undefined && $session.solves[$popoverIndex]}
           {@const selectedIndex = $popoverIndex}
-          <Popover open={true}>
+          <Popover open={true} x={-6} y={0}>
             <div
               class="absolute top-0 left-4 min-w-96 bg-surface p-2 pt-1 z-[60] rounded-lg border border-line shadow-lg"
             >

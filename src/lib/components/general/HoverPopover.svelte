@@ -1,5 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { fly } from "svelte/transition";
+  import { cubicOut } from "svelte/easing";
 
   let {
     button,
@@ -31,7 +33,12 @@
     {@render button()}
   </div>
   {#if open || locked}
-    {@render popover()}
+    <div
+      transition:fly={{ x: -4, duration: 120, easing: cubicOut }}
+      class="absolute inset-0 pointer-events-none"
+    >
+      {@render popover()}
+    </div>
   {/if}
 </div>
 <svelte:window

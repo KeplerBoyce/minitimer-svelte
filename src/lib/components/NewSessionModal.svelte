@@ -1,7 +1,10 @@
 <script lang="ts">
+  import { fade, fly } from "svelte/transition";
+  import { cubicOut } from "svelte/easing";
   import { createSession, getNextSessionName, session, sessions } from "$lib/state";
   import type { CubeType } from "$lib/types";
   import DivideY from "./general/DivideY.svelte";
+  import Button from "./general/Button.svelte";
   import PuzzleGrid from "./PuzzleGrid.svelte";
   import MaterialSymbolsCloseRounded from "~icons/material-symbols/close-rounded";
 
@@ -51,6 +54,7 @@
   <div
     data-no-timer
     data-popover-open=""
+    transition:fade={{ duration: 150 }}
     class="fixed inset-0 z-[70] bg-black/40 flex items-center justify-center p-4"
     onclick={(e) => {
       if (e.target === e.currentTarget) {
@@ -62,20 +66,20 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="new-session-title"
+      transition:fly|global={{ y: 8, duration: 150, easing: cubicOut }}
       class="w-full max-w-sm bg-surface border border-line rounded-xl shadow-2xl p-4"
     >
       <div class="flex items-center justify-between gap-2 mb-3">
         <h2 id="new-session-title" class="font-bold text-lg">
           New Session
         </h2>
-        <button
-          type="button"
+        <Button
           aria-label="Close new session dialog"
-          class="w-7 h-7 flex items-center justify-center rounded-lg border border-line bg-control hover:bg-accent-hover active:bg-accent touch-manipulation"
+          class="w-7 h-7 flex items-center justify-center"
           onclick={close}
         >
           <MaterialSymbolsCloseRounded style="font-size: 18px" />
-        </button>
+        </Button>
       </div>
 
       <form onsubmit={handleSubmit}>
@@ -111,20 +115,20 @@
         <DivideY />
 
         <div class="flex">
-          <button
+          <Button
             type="submit"
-            class="px-3.5 py-1.5 rounded-lg bg-btn-blue text-white font-bold text-sm touch-manipulation"
+            class="px-3.5 py-1.5 font-bold text-sm"
           >
             Create Session
-          </button>
+          </Button>
           <div class="grow"></div>
-          <button
-            type="button"
-            class="px-3 py-1.5 rounded-lg border border-line bg-btn-red font-bold text-sm touch-manipulation"
+          <Button
+            variant="danger"
+            class="px-3 py-1.5 font-bold text-sm"
             onclick={close}
           >
             Cancel
-          </button>
+          </Button>
         </div>
       </form>
     </div>

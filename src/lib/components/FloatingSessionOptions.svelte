@@ -1,5 +1,8 @@
 <script lang="ts">
+  import { fly } from "svelte/transition";
+  import { cubicOut } from "svelte/easing";
   import SessionDropdown from "./SessionDropdown.svelte";
+  import Button from "./general/Button.svelte";
   import MaterialSymbolsSettingsOutlineRounded from "~icons/material-symbols/settings-outline-rounded";
   import MaterialSymbolsAddRounded from "~icons/material-symbols/add-rounded";
   import SessionOptions from "./SessionOptions.svelte";
@@ -36,52 +39,50 @@
 <div data-no-timer class="relative flex flex-col gap-0.5 items-start">
   <div class="flex items-center gap-1.5">
     <SessionDropdown />
-    <button
-      type="button"
+    <Button
       aria-label="Create new session"
       title="Create new session"
-      class="h-9 sm:h-8 px-2.5 flex items-center gap-0.5 rounded-lg border border-line bg-control hover:bg-accent-hover active:bg-accent font-bold text-sm whitespace-nowrap touch-manipulation"
-      onclick={(e) => {
-        openCreateModal();
-        e.currentTarget.blur();
-      }}
+      class="h-9 sm:h-8 pl-1 pr-2.5 flex items-center gap-0.5 font-bold text-sm whitespace-nowrap"
+      onclick={openCreateModal}
     >
       <MaterialSymbolsAddRounded style="font-size: 18px" />
       <span>New</span>
-    </button>
+    </Button>
 
-    <button
-      bind:this={settingsButtonEl}
-      type="button"
+    <Button
+      bind:el={settingsButtonEl}
       aria-label="Session settings"
       title="Session settings"
       aria-expanded={settingsOpen}
-      class={`w-9 h-9 sm:w-8 sm:h-8 flex justify-center items-center rounded-lg border border-line touch-manipulation ${settingsOpen ? "bg-accent" : "bg-control hover:bg-accent-hover"}`}
-      onclick={(e) => {
+      active={settingsOpen}
+      class="w-9 h-9 sm:w-8 sm:h-8 flex justify-center items-center"
+      onclick={() => {
         settingsOpen = !settingsOpen;
-        e.currentTarget.blur();
       }}
     >
       <MaterialSymbolsSettingsOutlineRounded
         class={`transition-transform ${settingsOpen ? "rotate-60" : "rotate-0"}`}
         style="font-size: 20px"
       />
-    </button>
+    </Button>
   </div>
 
-  {#if settingsOpen}
-    <div
-      bind:this={settingsPopoverEl}
-      data-popover-open=""
-      class="absolute top-full mt-1.5 left-1/2 -translate-x-1/2 z-50 w-80 max-w-[calc(100vw-2rem)] bg-surface border border-line rounded-xl p-3 shadow-xl"
-    >
-      <SessionOptions
-        close={() => {
-          settingsOpen = false;
-        }}
-      />
-    </div>
-  {/if}
+  <div class="absolute top-full mt-1.5 left-1/2 -translate-x-1/2 z-50 w-80 max-w-[calc(100vw-2rem)] pointer-events-none">
+    {#if settingsOpen}
+      <div
+        bind:this={settingsPopoverEl}
+        data-popover-open=""
+        transition:fly={{ y: -6, duration: 150, easing: cubicOut }}
+        class="pointer-events-auto bg-surface border border-line rounded-xl p-3 shadow-xl"
+      >
+        <SessionOptions
+          close={() => {
+            settingsOpen = false;
+          }}
+        />
+      </div>
+    {/if}
+  </div>
 </div>
 
 <NewSessionModal

@@ -9,6 +9,7 @@
     deleteSession,
   } from "$lib/state";
   import DivideY from "./general/DivideY.svelte";
+  import Button from "./general/Button.svelte";
   import ConfirmBox from "./ConfirmBox.svelte";
   import PuzzleGrid from "./PuzzleGrid.svelte";
 
@@ -123,25 +124,25 @@
   />
 {:else}
   <div class="flex gap-1.5">
-    <button
-      type="button"
+    <Button
+      variant="danger"
       disabled={solveCount === 0}
-      class="w-full px-2.5 py-1.5 rounded-lg font-bold text-sm flex justify-center items-center gap-2 bg-btn-red disabled:bg-control disabled:opacity-50"
+      class="w-full px-2.5 py-1.5 font-bold text-sm flex justify-center items-center gap-2"
       onclick={() => {
         confirmAction = "clear";
       }}
     >
       Clear All Solves
-    </button>
+    </Button>
 
-    <button
-      type="button"
-      class="w-full px-2.5 py-1.5 rounded-lg font-bold text-sm flex justify-center items-center gap-2 bg-btn-red"
+    <Button
+      variant="danger"
+      class="w-full px-2.5 py-1.5 font-bold text-sm flex justify-center items-center gap-2"
       onclick={() => {
         confirmAction = "delete";
       }}
     >
       {isLastSession ? "Reset Session" : "Delete Session"}
-    </button>
+    </Button>
   </div>
 {/if}

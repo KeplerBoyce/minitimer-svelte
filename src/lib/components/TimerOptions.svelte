@@ -21,8 +21,8 @@
         $sessions = $sessions;
       }
     }}>
-      {#snippet content(on)}
-        <p class={`px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base ${on ? "bg-accent" : "bg-control hover:bg-accent-hover"}`}>
+      {#snippet content()}
+        <p class="px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base">
           None
         </p>
       {/snippet}
@@ -35,8 +35,8 @@
         $sessions = $sessions;
       }
     }}>
-      {#snippet content(on)}
-        <p class={`px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base ${on ? "bg-accent" : "bg-control hover:bg-accent-hover"}`}>
+      {#snippet content()}
+        <p class="px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base">
           +2
         </p>
       {/snippet}
@@ -49,8 +49,8 @@
         $sessions = $sessions;
       }
     }}>
-      {#snippet content(on)}
-        <p class={`px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base ${on ? "bg-accent" : "bg-control hover:bg-accent-hover"}`}>
+      {#snippet content()}
+        <p class="px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base">
           DNF
         </p>
       {/snippet}

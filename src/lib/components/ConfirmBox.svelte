@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Button from "./general/Button.svelte";
+
   let {
     text,
     confirmText = "Confirm",
@@ -37,20 +39,19 @@
   />
 
   <div class="flex justify-end gap-1.5">
-    <button
-      type="button"
-      class="px-2.5 py-1 transition rounded-lg border border-line bg-control hover:bg-accent-hover text-xs sm:text-sm font-bold touch-manipulation"
+    <Button
+      class="px-2.5 py-1 text-xs sm:text-sm font-bold"
       onclick={onCancel}
     >
       {cancelText}
-    </button>
-    <button
-      type="button"
+    </Button>
+    <Button
+      variant="danger"
       disabled={inputValue !== sessionName}
-      class="px-2.5 py-1 transition rounded-lg bg-btn-red text-xs sm:text-sm font-bold touch-manipulation text-white disabled:text-inherit disabled:bg-control disabled:opacity-50"
+      class="px-2.5 py-1 text-xs sm:text-sm font-bold"
       onclick={onConfirm}
     >
       {confirmText}
-    </button>
+    </Button>
   </div>
 </div>
