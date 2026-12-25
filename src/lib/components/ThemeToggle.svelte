@@ -3,7 +3,7 @@
 </script>
 
 <label class="flex flex-col sm:flex-row items-center sm:gap-2 cursor-pointer select-none">
-  <span class="text-xs sm:text-sm font-medium whitespace-nowrap">
+  <span class="text-xs sm:text-sm font-bold whitespace-nowrap">
     Dark Mode
   </span>
   <button

@@ -2,20 +2,13 @@
   import { sessions, chosenSession, session, selectSession } from "$lib/state";
   import Dropdown from "./general/Dropdown.svelte";
   import MaterialSymbolsKeyboardArrowDownRounded from "~icons/material-symbols/keyboard-arrow-down-rounded";
-  import MaterialSymbolsAddRounded from "~icons/material-symbols/add-rounded";
   import MaterialSymbolsCheckRounded from "~icons/material-symbols/check-rounded";
-
-  let {
-    onCreateNew,
-  }: {
-    onCreateNew: () => void,
-  } = $props();
 </script>
 
 <Dropdown ariaLabel="Select session">
   {#snippet buttonContent(open)}
     <div
-      class={`h-9 sm:h-8 flex items-center justify-between gap-1 border border-line rounded-lg min-w-24 max-w-32 sm:max-w-44 pl-2.5 pr-1.5 text-sm sm:text-base transition-colors ${open ? "bg-accent" : "bg-control hover:bg-accent-hover"}`}
+      class={`h-9 sm:h-8 flex items-center justify-between gap-1 border border-line rounded-lg min-w-24 max-w-32 sm:max-w-44 pl-2.5 pr-1.5 text-sm sm:text-base ${open ? "bg-accent" : "bg-control hover:bg-accent-hover"}`}
     >
       <span class="overflow-hidden text-ellipsis whitespace-nowrap">
         {$session.name}
@@ -55,19 +48,6 @@
           </button>
         {/each}
       </div>
-
-      <button
-        type="button"
-        class="w-full px-2.5 py-2 sm:py-1.5 border-t border-line bg-control/60 hover:bg-accent-hover active:bg-accent flex items-center gap-1.5 text-sm font-bold text-left touch-manipulation"
-        onclick={(e) => {
-          e.currentTarget.blur();
-          close();
-          onCreateNew();
-        }}
-      >
-        <MaterialSymbolsAddRounded style="font-size: 18px" />
-        <span>New Session</span>
-      </button>
     </div>
   {/snippet}
 </Dropdown>

@@ -1,15 +1,14 @@
 <script lang="ts">
   import SessionDropdown from "./SessionDropdown.svelte";
-  import PuzzleDropdown from "./PuzzleDropdown.svelte";
   import MaterialSymbolsSettingsOutlineRounded from "~icons/material-symbols/settings-outline-rounded";
   import MaterialSymbolsAddRounded from "~icons/material-symbols/add-rounded";
-  import Popover from "./general/Popover.svelte";
   import SessionOptions from "./SessionOptions.svelte";
   import NewSessionModal from "./NewSessionModal.svelte";
 
   let settingsOpen = $state(false);
   let createModalOpen = $state(false);
-  let settingsEl: HTMLDivElement | null = $state(null);
+  let settingsButtonEl: HTMLButtonElement | null = $state(null);
+  let settingsPopoverEl: HTMLDivElement | null = $state(null);
 
   const openCreateModal = () => {
     settingsOpen = false;
@@ -18,7 +17,10 @@
 
   const onWindowClick = (e: MouseEvent) => {
     if (!settingsOpen) return;
-    if (settingsEl && (e.composedPath().includes(settingsEl) || (e.target instanceof Node && settingsEl.contains(e.target)))) {
+    const path = e.composedPath();
+    const isInside = (el: HTMLElement | null) =>
+      Boolean(el && (path.includes(el) || (e.target instanceof Node && el.contains(e.target))));
+    if (isInside(settingsButtonEl) || isInside(settingsPopoverEl)) {
       return;
     }
     settingsOpen = false;
@@ -31,47 +33,30 @@
   };
 </script>
 
-<div data-no-timer class="flex flex-wrap gap-2 sm:gap-3 items-end justify-center">
-  <div class="flex flex-col gap-0.5">
-    <h3 class="font-bold text-xs sm:text-sm">
-      Session
-    </h3>
-    <div class="flex items-center gap-1.5">
-      <SessionDropdown onCreateNew={openCreateModal} />
-      <button
-        type="button"
-        aria-label="Create new session"
-        title="Create new session"
-        class="h-9 sm:h-8 px-2.5 flex items-center gap-0.5 rounded-lg border border-line bg-control hover:bg-accent-hover active:bg-accent font-bold text-sm whitespace-nowrap transition-colors touch-manipulation"
-        onclick={(e) => {
-          openCreateModal();
-          e.currentTarget.blur();
-        }}
-      >
-        <MaterialSymbolsAddRounded style="font-size: 18px" />
-        <span>New</span>
-      </button>
-    </div>
-  </div>
-
-  <div class="flex flex-col gap-0.5">
-    <h3 class="font-bold text-xs sm:text-sm">
-      Puzzle
-    </h3>
-    <PuzzleDropdown />
-  </div>
-
-  <div
-    bind:this={settingsEl}
-    data-popover-open={settingsOpen ? "" : undefined}
-    class="flex flex-col"
-  >
+<div data-no-timer class="relative flex flex-col gap-0.5 items-start">
+  <div class="flex items-center gap-1.5">
+    <SessionDropdown />
     <button
+      type="button"
+      aria-label="Create new session"
+      title="Create new session"
+      class="h-9 sm:h-8 px-2.5 flex items-center gap-0.5 rounded-lg border border-line bg-control hover:bg-accent-hover active:bg-accent font-bold text-sm whitespace-nowrap touch-manipulation"
+      onclick={(e) => {
+        openCreateModal();
+        e.currentTarget.blur();
+      }}
+    >
+      <MaterialSymbolsAddRounded style="font-size: 18px" />
+      <span>New</span>
+    </button>
+
+    <button
+      bind:this={settingsButtonEl}
       type="button"
       aria-label="Session settings"
       title="Session settings"
       aria-expanded={settingsOpen}
-      class={`w-9 h-9 sm:w-8 sm:h-8 flex justify-center items-center rounded-lg border border-line transition-colors touch-manipulation ${settingsOpen ? "bg-accent" : "bg-control hover:bg-accent-hover"}`}
+      class={`w-9 h-9 sm:w-8 sm:h-8 flex justify-center items-center rounded-lg border border-line touch-manipulation ${settingsOpen ? "bg-accent" : "bg-control hover:bg-accent-hover"}`}
       onclick={(e) => {
         settingsOpen = !settingsOpen;
         e.currentTarget.blur();
@@ -82,18 +67,21 @@
         style="font-size: 20px"
       />
     </button>
-    <Popover open={settingsOpen}>
-      <div
-        class="absolute top-1.5 right-0 lg:left-0 lg:right-auto z-50 w-72 max-w-[calc(100vw-2rem)] bg-surface border border-line rounded-xl p-3 shadow-xl"
-      >
-        <SessionOptions
-          close={() => {
-            settingsOpen = false;
-          }}
-        />
-      </div>
-    </Popover>
   </div>
+
+  {#if settingsOpen}
+    <div
+      bind:this={settingsPopoverEl}
+      data-popover-open=""
+      class="absolute top-full mt-1.5 left-1/2 -translate-x-1/2 z-50 w-80 max-w-[calc(100vw-2rem)] bg-surface border border-line rounded-xl p-3 shadow-xl"
+    >
+      <SessionOptions
+        close={() => {
+          settingsOpen = false;
+        }}
+      />
+    </div>
+  {/if}
 </div>
 
 <NewSessionModal

@@ -3,10 +3,10 @@
 
   let textSizeClass = $derived(
     $scramble.length > 140
-      ? "text-xs sm:text-sm md:text-base"
+      ? "text-xs sm:text-sm"
       : $scramble.length > 70
-        ? "text-sm sm:text-lg md:text-xl"
-        : "text-lg sm:text-xl md:text-2xl"
+        ? "text-sm sm:text-lg"
+        : "text-lg sm:text-2xl"
   );
 </script>
 

@@ -1,7 +1,8 @@
 <script lang="ts">
-  import { CUBE_TYPES } from "$lib/consts";
   import { createSession, getNextSessionName, session, sessions } from "$lib/state";
   import type { CubeType } from "$lib/types";
+  import DivideY from "./general/DivideY.svelte";
+  import PuzzleGrid from "./PuzzleGrid.svelte";
   import MaterialSymbolsCloseRounded from "~icons/material-symbols/close-rounded";
 
   let {
@@ -77,63 +78,52 @@
         </button>
       </div>
 
-      <form onsubmit={handleSubmit} class="flex flex-col gap-3">
-        <div class="flex flex-col gap-1">
-          <label for="new-session-name" class="font-bold text-sm">
-            Session Name
-          </label>
-          <input
-            id="new-session-name"
-            bind:this={nameInputEl}
-            type="text"
-            bind:value={name}
-            placeholder={defaultName}
-            maxlength="40"
-            class="border border-line bg-bg rounded-lg px-2.5 py-1.5 text-base sm:text-sm w-full"
-          />
-          <p class="text-xs opacity-70">
-            Leave blank to name it "{defaultName}".
-          </p>
-        </div>
+      <form onsubmit={handleSubmit}>
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-col gap-1">
+            <label for="new-session-name" class="font-bold text-sm">
+              Session Name
+            </label>
+            <input
+              id="new-session-name"
+              bind:this={nameInputEl}
+              type="text"
+              bind:value={name}
+              placeholder={defaultName}
+              maxlength="40"
+              class="border border-line bg-bg rounded-lg px-2.5 py-1.5 text-base sm:text-sm w-full"
+            />
+          </div>
 
-        <div class="flex flex-col gap-1.5">
-          <span class="font-bold text-sm">
-            Puzzle
-          </span>
-          <div class="grid grid-cols-3 sm:grid-cols-4 gap-1.5" role="radiogroup" aria-label="Puzzle type">
-            {#each CUBE_TYPES as cubeType}
-              <button
-                type="button"
-                role="radio"
-                aria-checked={selectedCube === cubeType}
-                class={`px-2 py-1.5 rounded-lg border border-line text-sm transition-colors touch-manipulation ${
-                  selectedCube === cubeType
-                    ? "bg-accent font-bold"
-                    : "bg-control hover:bg-accent-hover"
-                }`}
-                onclick={() => {
-                  selectedCube = cubeType;
-                }}
-              >
-                {cubeType}
-              </button>
-            {/each}
+          <div class="flex flex-col gap-1.5">
+            <span class="font-bold text-sm">
+              Puzzle
+            </span>
+            <PuzzleGrid
+              selected={selectedCube}
+              onSelect={(cube) => {
+                selectedCube = cube;
+              }}
+            />
           </div>
         </div>
 
-        <div class="flex justify-end gap-2 pt-1">
+        <DivideY />
+
+        <div class="flex">
+          <button
+            type="submit"
+            class="px-3.5 py-1.5 rounded-lg bg-btn-blue text-white font-bold text-sm touch-manipulation"
+          >
+            Create Session
+          </button>
+          <div class="grow"></div>
           <button
             type="button"
-            class="px-3 py-1.5 rounded-lg border border-line bg-control hover:bg-accent-hover active:bg-accent font-bold text-sm touch-manipulation"
+            class="px-3 py-1.5 rounded-lg border border-line bg-btn-red font-bold text-sm touch-manipulation"
             onclick={close}
           >
             Cancel
-          </button>
-          <button
-            type="submit"
-            class="px-3.5 py-1.5 rounded-lg bg-btn-blue text-white font-bold text-sm hover:opacity-90 active:opacity-80 touch-manipulation"
-          >
-            Create Session
           </button>
         </div>
       </form>
