@@ -168,14 +168,14 @@
     {#if isPbSingle}
       <ColoredTag
         color="bg-pb"
-        textColor="text-white"
+        textColor="text-sky-100 dark:text-sky-900"
         text="PB Single"
       />
     {/if}
     {#if isPbAo5}
       <ColoredTag
         color="bg-pb"
-        textColor="text-white"
+        textColor="text-sky-100 dark:text-sky-900"
         text="PB Ao5"
       />
     {/if}
