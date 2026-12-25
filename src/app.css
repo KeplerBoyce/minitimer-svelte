@@ -18,6 +18,14 @@
 
 :root {
   color-scheme: light;
+  --app-height: 100vh;
+  --app-offset-top: 0px;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --app-height: 100dvh;
+  }
 }
 
 :root.dark {
@@ -39,8 +47,9 @@
 @layer base {
   html,
   body {
+    height: 100%;
+    overflow: hidden;
     overscroll-behavior: none;
-    padding-bottom: env(safe-area-inset-bottom);
     background-color: var(--color-bg);
     color: var(--color-text);
   }

@@ -121,7 +121,7 @@
         bind:this={settingsPopoverEl}
         data-popover-open=""
         transition:fly={{ y: -6, duration: 150, easing: cubicOut }}
-        class="pointer-events-auto bg-surface border border-line rounded-xl p-3 shadow-xl"
+        class="pointer-events-auto max-h-[calc(var(--app-height)-10rem)] overflow-y-auto bg-surface border border-line rounded-xl p-3 shadow-xl"
       >
         <SessionOptions
           close={() => {

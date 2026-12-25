@@ -48,24 +48,29 @@
   <!-- Main timer workspace -->
   <div
     bind:this={timerAreaEl}
-    class={`grow min-w-0 w-full lg:min-w-[680px] h-full flex flex-col justify-between items-center px-3 py-2 sm:p-4 lg:p-0 overflow-hidden ${$inputMode === "timer" ? "timer-touch-area" : ""}`}
+    class={`grow min-w-0 w-full lg:min-w-[680px] h-full flex flex-col justify-between items-center px-3 py-2 sm:p-4 lg:p-0 ${$inputMode === "timer" ? "overflow-hidden timer-touch-area" : "overflow-y-auto"}`}
   >
     <div class="shrink-0 w-full flex flex-col gap-2 sm:gap-3 lg:gap-4 items-center">
       <Scramble />
       <FloatingSessionOptions />
     </div>
 
-    <div class="grow w-full flex flex-col justify-center items-center gap-3 sm:gap-4 min-h-0">
+    <div class="grow shrink-0 w-full flex flex-col justify-center items-center gap-3 sm:gap-4 py-2 min-h-0">
       {#if $inputMode === "typing"}
         <ManualTimerInput />
       {:else}
         <Timer touchArea={timerAreaEl} />
       {/if}
-      <TimerOptions />
+      <div class="hidden lg:block">
+        <TimerOptions />
+      </div>
     </div>
 
-    <div class="shrink-0 w-full flex justify-center items-end pb-1 sm:pb-0">
+    <div class="shrink-0 w-full flex flex-col items-center gap-3 pb-1 sm:pb-0">
       <AverageInfo />
+      <div class="lg:hidden">
+        <TimerOptions />
+      </div>
     </div>
   </div>
 
@@ -81,7 +86,7 @@
     data-solve-modal
     data-no-timer
     transition:fade={{ duration: 150 }}
-    class="lg:hidden fixed inset-0 z-[70] bg-black/40 flex items-center justify-center p-4"
+    class="lg:hidden fixed left-0 right-0 top-[var(--app-offset-top)] h-[var(--app-height)] z-[70] bg-black/40 overflow-y-auto flex justify-center p-4"
     onclick={(e) => {
       if (e.target === e.currentTarget) {
         $popoverIndex = undefined;
@@ -90,7 +95,7 @@
   >
     <div
       transition:fly|global={{ y: 8, duration: 150, easing: cubicOut }}
-      class="w-full max-w-md max-h-[85dvh] overflow-y-auto bg-surface p-3 rounded-xl border border-line shadow-2xl"
+      class="my-auto w-full max-w-md max-h-full overflow-y-auto bg-surface p-3 rounded-xl border border-line shadow-2xl"
     >
       <SolveOptions
         index={selectedIndex}

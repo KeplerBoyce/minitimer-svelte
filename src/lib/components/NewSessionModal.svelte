@@ -55,7 +55,7 @@
     data-no-timer
     data-popover-open=""
     transition:fade={{ duration: 150 }}
-    class="fixed inset-0 z-[70] bg-black/40 flex items-center justify-center p-4"
+    class="fixed left-0 right-0 top-[var(--app-offset-top)] h-[var(--app-height)] z-[70] bg-black/40 overflow-y-auto flex justify-center p-3 sm:p-4"
     onclick={(e) => {
       if (e.target === e.currentTarget) {
         close();
@@ -67,7 +67,7 @@
       aria-modal="true"
       aria-labelledby="new-session-title"
       transition:fly|global={{ y: 8, duration: 150, easing: cubicOut }}
-      class="w-full max-w-sm bg-surface border border-line rounded-xl shadow-2xl p-4"
+      class="my-auto w-full max-w-sm bg-surface border border-line rounded-xl shadow-2xl p-4"
     >
       <div class="flex items-center justify-between gap-2 mb-3">
         <h2 id="new-session-title" class="font-bold text-lg">
