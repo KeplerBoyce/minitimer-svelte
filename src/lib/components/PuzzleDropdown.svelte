@@ -1,29 +1,39 @@
 <script lang="ts">
-  import { sessions, chosenSession, session, scramble } from "$lib/state";
-  import { CUBE_TYPES, CUBE_TYPE_MAP, SG } from "$lib/consts";
+  import { chosenSession, session, setSessionCube } from "$lib/state";
+  import { CUBE_TYPES } from "$lib/consts";
   import Dropdown from "./general/Dropdown.svelte";
+  import MaterialSymbolsKeyboardArrowDownRounded from "~icons/material-symbols/keyboard-arrow-down-rounded";
+  import MaterialSymbolsCheckRounded from "~icons/material-symbols/check-rounded";
 </script>
 
-<Dropdown>
+<Dropdown ariaLabel="Select puzzle">
   {#snippet buttonContent(open)}
-    <div class={`border border-line rounded-lg min-w-16 px-2.5 py-1 sm:px-2 sm:py-0 whitespace-nowrap text-sm sm:text-base ${open ? "bg-accent" : "bg-control hover:bg-accent-hover"}`}>
-      {$session.cube}
+    <div
+      class={`h-9 sm:h-8 flex items-center justify-between gap-1 border border-line rounded-lg min-w-16 pl-2.5 pr-1.5 whitespace-nowrap text-sm sm:text-base transition-colors ${open ? "bg-accent" : "bg-control hover:bg-accent-hover"}`}
+    >
+      <span>{$session.cube}</span>
+      <MaterialSymbolsKeyboardArrowDownRounded
+        class={`shrink-0 transition-transform ${open ? "rotate-180" : "rotate-0"}`}
+        style="font-size: 18px"
+      />
     </div>
   {/snippet}
   {#snippet dropdownContent(close)}
-    <div class="flex flex-col bg-control border border-line rounded-lg shadow-lg overflow-y-auto max-h-60 min-w-28">
-      {#each CUBE_TYPES as cubeType, i}
+    <div class="flex flex-col bg-surface border border-line rounded-lg shadow-lg overflow-y-auto max-h-60 min-w-32 divide-y divide-line/20">
+      {#each CUBE_TYPES as cubeType}
         <button
           type="button"
-          class={`px-3 py-1.5 sm:px-2 sm:py-0.5 text-left hover:bg-accent-hover active:bg-accent whitespace-nowrap text-sm sm:text-base touch-manipulation ${cubeType === $session.cube ? "bg-accent" : ""} ${i < CUBE_TYPES.length - 1 ? "border-b border-line" : ""}`}
+          class={`px-2.5 py-2 sm:py-1.5 flex items-center justify-between gap-2 text-left hover:bg-accent-hover active:bg-accent whitespace-nowrap text-sm touch-manipulation ${cubeType === $session.cube ? "bg-accent font-semibold" : ""}`}
           onclick={(e) => {
-            $sessions[$chosenSession].cube = cubeType;
-            $scramble = SG.setType(CUBE_TYPE_MAP[cubeType]).get(1)[0].scramble_string;
+            setSessionCube($chosenSession, cubeType);
             e.currentTarget.blur();
             close();
           }}
         >
-          {cubeType}
+          <span>{cubeType}</span>
+          {#if cubeType === $session.cube}
+            <MaterialSymbolsCheckRounded style="font-size: 16px" />
+          {/if}
         </button>
       {/each}
     </div>

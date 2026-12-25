@@ -5,10 +5,12 @@
     buttonContent, // Content inside of button to open dropdown
     dropdownContent, // Content inside the dropdown menu
     leftSide = false, // True if dropdown expands to left instead of right
+    ariaLabel,
   }: {
     buttonContent: Snippet<[boolean]>,
     dropdownContent: Snippet<[() => void]>,
     leftSide?: boolean,
+    ariaLabel?: string,
   } = $props();
 
   let open = $state(false);
@@ -16,10 +18,16 @@
 
   const onWindowClick = (e: MouseEvent) => {
     if (!open) return;
-    if (e.target instanceof Node && containerEl?.contains(e.target)) {
+    if (containerEl && (e.composedPath().includes(containerEl) || (e.target instanceof Node && containerEl.contains(e.target)))) {
       return;
     }
     open = false;
+  };
+
+  const onWindowKeyDown = (e: KeyboardEvent) => {
+    if (open && e.key === "Escape") {
+      open = false;
+    }
   };
 </script>
 
@@ -31,6 +39,8 @@
 >
   <button
     type="button"
+    aria-label={ariaLabel}
+    aria-expanded={open}
     class="touch-manipulation"
     onclick={(e) => {
       open = !open;
@@ -50,4 +60,4 @@
   </div>
 </div>
 
-<svelte:window on:click={onWindowClick} />
+<svelte:window on:click={onWindowClick} on:keydown={onWindowKeyDown} />

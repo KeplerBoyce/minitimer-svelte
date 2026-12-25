@@ -8,7 +8,7 @@ export const SG = new Scrambow();
 
 // Default value for new session
 export const DEFAULT_SESSION: Session = {
-  name: "[no name]",
+  name: "Session 1",
   cube: "3x3",
   solves: [],
 };

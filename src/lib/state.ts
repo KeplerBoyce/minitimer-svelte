@@ -1,7 +1,7 @@
 import { browser } from "$app/environment";
-import { derived, writable } from "svelte/store";
-import { DEFAULT_SESSIONS, SG } from "./consts";
-import { type Session } from "./types";
+import { derived, get, writable } from "svelte/store";
+import { CUBE_TYPE_MAP, DEFAULT_SESSIONS, SG } from "./consts";
+import { type CubeType, type Session } from "./types";
 import { getPbAvgsOfN } from "./helpers";
 
 
@@ -92,3 +92,115 @@ export let pbSingles = derived([sessions, chosenSession], ([$sessions, $chosenSe
 export let pbAo5s = derived([sessions, chosenSession], ([$sessions, $chosenSession]) => {
   return getPbAvgsOfN($sessions[$chosenSession].solves, 5);
 });
+
+/* ----- Session management helpers ----- */
+export const getNextSessionName = (existingSessions: Session[] = get(sessions)): string => {
+  const existingNames = new Set(existingSessions.map((s) => s.name.trim().toLowerCase()));
+  let num = existingSessions.length + 1;
+  while (existingNames.has(`session ${num}`)) {
+    num += 1;
+  }
+  return `Session ${num}`;
+};
+
+export const generateScrambleForCube = (cube: CubeType) => {
+  scramble.set(SG.setType(CUBE_TYPE_MAP[cube]).get(1)[0].scramble_string);
+};
+
+const resetActiveSolveUi = () => {
+  popoverIndex.set(undefined);
+  hoveredIndex.set(undefined);
+  timerOption.set(0);
+};
+
+export const selectSession = (index: number) => {
+  const list = get(sessions);
+  if (index < 0 || index >= list.length) return;
+  chosenSession.set(index);
+  resetActiveSolveUi();
+  generateScrambleForCube(list[index].cube);
+};
+
+export const createSession = (options: { name?: string; cube?: CubeType } = {}) => {
+  const list = get(sessions);
+  const trimmedName = options.name?.trim() ?? "";
+  const name = trimmedName || getNextSessionName(list);
+  const cube: CubeType = options.cube ?? "3x3";
+  const newSession: Session = {
+    name,
+    cube,
+    solves: [],
+  };
+  sessions.set([newSession, ...list]);
+  chosenSession.set(0);
+  resetActiveSolveUi();
+  generateScrambleForCube(cube);
+};
+
+export const renameSession = (index: number, name: string) => {
+  sessions.update((list) => {
+    if (!list[index]) return list;
+    const trimmed = name.trim();
+    list[index] = {
+      ...list[index],
+      name: trimmed || "[no name]",
+    };
+    return [...list];
+  });
+};
+
+export const setSessionCube = (index: number, cube: CubeType) => {
+  sessions.update((list) => {
+    if (!list[index]) return list;
+    list[index] = {
+      ...list[index],
+      cube,
+    };
+    return [...list];
+  });
+  generateScrambleForCube(cube);
+};
+
+export const clearSessionSolves = (index: number) => {
+  sessions.update((list) => {
+    if (!list[index]) return list;
+    list[index] = {
+      ...list[index],
+      solves: [],
+    };
+    return [...list];
+  });
+  resetActiveSolveUi();
+};
+
+export const deleteSession = (index: number) => {
+  const list = get(sessions);
+  if (index < 0 || index >= list.length) return;
+
+  resetActiveSolveUi();
+
+  if (list.length <= 1) {
+    const fresh: Session = {
+      name: "Session 1",
+      cube: "3x3",
+      solves: [],
+    };
+    sessions.set([fresh]);
+    chosenSession.set(0);
+    generateScrambleForCube(fresh.cube);
+    return;
+  }
+
+  const nextList = list.filter((_, i) => i !== index);
+  const currentChosen = get(chosenSession);
+  let nextChosen = currentChosen;
+  if (currentChosen === index) {
+    nextChosen = Math.min(index, nextList.length - 1);
+  } else if (currentChosen > index) {
+    nextChosen = currentChosen - 1;
+  }
+
+  sessions.set(nextList);
+  chosenSession.set(nextChosen);
+  generateScrambleForCube(nextList[nextChosen].cube);
+};
