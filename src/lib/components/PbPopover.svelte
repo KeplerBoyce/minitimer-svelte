@@ -32,12 +32,12 @@
 <HoverPopover>
   {#snippet button()}
     <div class="w-6 h-6 rounded-full border border-line flex justify-center items-center">
-      <MdiStarOutline class="text-sky-500" />
+      <MdiStarOutline class="text-pb" />
     </div>
   {/snippet}
   {#snippet popover()}
     <div class="absolute top-0 left-7 z-50 bg-surface border border-line rounded-lg whitespace-nowrap px-2 font-sans text-base">
-      <p class="text-sky-500">
+      <p class="text-pb">
         {getPbsString()}
       </p>
     </div>

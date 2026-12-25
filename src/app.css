@@ -3,12 +3,17 @@
 
 @theme {
   --color-bg: var(--color-white);
-  --color-surface: var(--color-white);
-  --color-control: var(--color-slate-100);
+  --color-surface: var(--color-neutral-50);
+  --color-control: var(--color-slate-200);
   --color-text: var(--color-black);
   --color-line: var(--color-black);
   --color-accent: var(--color-indigo-200);
   --color-accent-hover: var(--color-indigo-100);
+  --color-pb: var(--color-sky-500);
+  --color-btn-blue: var(--color-sky-500);
+  --color-btn-red: var(--color-red-500);
+  --color-diff-red: var(--color-red-500);
+  --color-diff-green: var(--color-emerald-500);
 }
 
 :root {
@@ -17,13 +22,18 @@
 
 :root.dark {
   color-scheme: dark;
-  --color-bg: var(--color-slate-900);
-  --color-surface: var(--color-slate-800);
-  --color-control: var(--color-slate-700);
-  --color-text: var(--color-slate-100);
-  --color-line: var(--color-slate-600);
-  --color-accent: var(--color-indigo-800);
-  --color-accent-hover: var(--color-indigo-950);
+  --color-bg: var(--color-neutral-900);
+  --color-surface: var(--color-neutral-800);
+  --color-control: var(--color-neutral-700);
+  --color-text: var(--color-neutral-200);
+  --color-line: var(--color-neutral-600);
+  --color-accent: var(--color-indigo-600);
+  --color-accent-hover: var(--color-indigo-800);
+  --color-pb: var(--color-sky-300);
+  --color-btn-blue: var(--color-sky-600);
+  --color-btn-red: var(--color-red-600);
+  --color-diff-red: var(--color-red-400);
+  --color-diff-green: var(--color-emerald-400);
 }
 
 @layer base {
@@ -33,7 +43,6 @@
     padding-bottom: env(safe-area-inset-bottom);
     background-color: var(--color-bg);
     color: var(--color-text);
-    transition: background-color 200ms ease, color 200ms ease;
   }
 
   button:not(:disabled),

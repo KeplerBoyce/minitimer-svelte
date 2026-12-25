@@ -69,7 +69,7 @@
 </h2>
 <button
   type="button"
-  class="bg-sky-500 text-white rounded-lg px-3 py-1.5 sm:px-2 sm:py-1 font-bold text-sm whitespace-nowrap mb-2 touch-manipulation"
+  class="bg-btn-blue text-white rounded-lg px-3 py-1.5 sm:px-2 sm:py-1 font-bold text-sm whitespace-nowrap mb-2 touch-manipulation"
   onclick={createSession}
 >
   Create New
@@ -81,14 +81,14 @@
 <div class="flex flex-wrap gap-1.5 justify-center">
   <button
     type="button"
-    class="bg-red-500 text-white rounded-lg px-2.5 py-1.5 sm:px-2 sm:py-1 font-bold text-sm whitespace-nowrap touch-manipulation"
+    class="bg-btn-red text-white rounded-lg px-2.5 py-1.5 sm:px-2 sm:py-1 font-bold text-sm whitespace-nowrap touch-manipulation"
     onclick={clearSolves}
   >
     Clear All Solves
   </button>
   <button
     type="button"
-    class="bg-red-500 text-white rounded-lg px-2.5 py-1.5 sm:px-2 sm:py-1 font-bold text-sm touch-manipulation"
+    class="bg-btn-red text-white rounded-lg px-2.5 py-1.5 sm:px-2 sm:py-1 font-bold text-sm touch-manipulation"
     onclick={deleteSession}
   >
     Delete

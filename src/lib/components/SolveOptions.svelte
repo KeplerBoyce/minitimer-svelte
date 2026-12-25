@@ -167,14 +167,14 @@
     </h3>
     {#if isPbSingle}
       <ColoredTag
-        color="bg-sky-500"
+        color="bg-pb"
         textColor="text-white"
         text="PB Single"
       />
     {/if}
     {#if isPbAo5}
       <ColoredTag
-        color="bg-sky-500"
+        color="bg-pb"
         textColor="text-white"
         text="PB Ao5"
       />
@@ -302,7 +302,7 @@
   <div class="flex items-end">
     <button
       type="button"
-      class="whitespace-nowrap bg-red-500 h-min text-white font-bold text-sm px-3 py-1.5 sm:px-2 sm:py-1 rounded-lg touch-manipulation"
+      class="whitespace-nowrap bg-btn-red h-min text-white font-bold text-sm px-3 py-1.5 sm:px-2 sm:py-1 rounded-lg touch-manipulation"
       onclick={deleteSolve}
     >
       Delete

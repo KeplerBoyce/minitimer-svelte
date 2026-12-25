@@ -70,9 +70,9 @@
     if (diff === undefined) {
       return DIFF_BASE_CLASS;
     } else if (diff > 0) {
-      return `${DIFF_BASE_CLASS} font-bold text-red-500`;
+      return `${DIFF_BASE_CLASS} font-bold text-diff-red`;
     }
-    return `${DIFF_BASE_CLASS} font-bold text-emerald-500`;
+    return `${DIFF_BASE_CLASS} font-bold text-diff-green`;
   };
 
   const getDiffString = (diff: number | undefined) => {
