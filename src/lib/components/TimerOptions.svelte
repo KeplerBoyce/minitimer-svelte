@@ -9,11 +9,11 @@
   let dnfBinding: SvelteComponent;
 </script>
 
-<div class="flex flex-col gap-2 items-center">
-  <p class="italic">
+<div class="flex flex-col gap-1.5 sm:gap-2 items-center">
+  <p class="italic text-xs sm:text-base select-none">
     Previous solve deductions:
   </p>
-  <div class="flex gap-2">
+  <div data-no-timer class="flex gap-2">
     <ToggleButton bind:this={noneBinding} on={$timerOption === 0} callback={() => {
       $timerOption = 0;
       if ($session.solves.length > 0) {
@@ -22,7 +22,7 @@
       }
     }}>
       {#snippet content(on)}
-        <p class={`px-2 py-1 ${on ? "bg-purple-300" : "bg-slate-100 hover:bg-purple-100"}`}>
+        <p class={`px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base ${on ? "bg-purple-300" : "bg-slate-100 hover:bg-purple-100"}`}>
           None
         </p>
       {/snippet}
@@ -36,7 +36,7 @@
       }
     }}>
       {#snippet content(on)}
-        <p class={`px-2 py-1 ${on ? "bg-purple-300" : "bg-slate-100 hover:bg-purple-100"}`}>
+        <p class={`px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base ${on ? "bg-purple-300" : "bg-slate-100 hover:bg-purple-100"}`}>
           +2
         </p>
       {/snippet}
@@ -50,7 +50,7 @@
       }
     }}>
       {#snippet content(on)}
-        <p class={`px-2 py-1 ${on ? "bg-purple-300" : "bg-slate-100 hover:bg-purple-100"}`}>
+        <p class={`px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base ${on ? "bg-purple-300" : "bg-slate-100 hover:bg-purple-100"}`}>
           DNF
         </p>
       {/snippet}

@@ -1,26 +1,42 @@
 <script lang="ts">
-  import { sessions, chosenSession, session, pbSingles, pbAo5s, popoverIndex, hoveredIndex } from "$lib/state";
+  import { sessions, chosenSession, session, pbSingles, pbAo5s, popoverIndex } from "$lib/state";
   import ListSolve from "$lib/components/ListSolve.svelte";
   import Popover from "./general/Popover.svelte";
   import SolveOptions from "./SolveOptions.svelte";
   import SessionBlock from "./SessionBlock.svelte";
 
-  let popoverHovered = $state(false);
+  let sidebarEl: HTMLDivElement | null = $state(null);
 
   const deleteSolve = (index: number) => {
     $popoverIndex = undefined;
     $sessions[$chosenSession].solves.splice(index, 1);
     $sessions = $sessions;
-  }
+  };
+
+  const onWindowClick = (e: MouseEvent) => {
+    if ($popoverIndex === undefined) return;
+    const target = e.target;
+    if (target instanceof Node && sidebarEl?.contains(target)) {
+      return;
+    }
+    if (target instanceof Element && target.closest('[data-solve-modal]')) {
+      return;
+    }
+    $popoverIndex = undefined;
+  };
 </script>
 
-<div class="w-min h-full flex flex-col rounded-xl border border-black shadow-xl p-2 pl-4 -translate-x-2.5">
+<div
+  bind:this={sidebarEl}
+  data-no-timer
+  class="w-min max-w-[92vw] h-full flex flex-col bg-white rounded-xl border border-black shadow-xl p-2 pl-4 -translate-x-2.5"
+>
   <div class="grow flex flex-col gap-2 min-h-0">
     <SessionBlock />
 
     <div class="grow flex min-h-0">
       <div class="grow border border-black rounded-lg flex flex-col min-h-0 overflow-hidden">
-        <div class="flex font-bold text-right border-b border-black pr-2">
+        <div class="flex font-bold text-right border-b border-black pr-2 shrink-0">
           <h3 class="min-w-10 mr-1">
             #
           </h3>
@@ -32,7 +48,7 @@
           </h3>
         </div>
 
-        <div class="overflow-y-auto">
+        <div class="overflow-y-auto grow">
           {#if $session.solves.length > 0}
             {#each $session.solves as _, i}
               <ListSolve index={i} />
@@ -45,35 +61,26 @@
         </div>
       </div>
 
-      <div class="relative">
-        <Popover open={$popoverIndex !== undefined}>
-          <!-- svelte-ignore a11y_no_static_element_interactions, a11y_mouse_events_have_key_events -->
-          <div
-            class="absolute top-0 left-4 min-w-96 bg-white p-2 pt-1 z-[60] rounded-lg border border-black shadow-lg"
-            onmouseenter={() => {
-              popoverHovered = true;
-            }}
-            onmouseleave={() => {
-              popoverHovered = false;
-            }}
-          >
-            <SolveOptions
-              index={$popoverIndex}
-              isPbSingle={$pbSingles[$popoverIndex]}
-              isPbAo5={$pbAo5s[$popoverIndex]}
-              deleteSolve={() => deleteSolve($popoverIndex)}
-            />
-          </div>
-        </Popover>
+      <!-- Desktop floating solve options popover -->
+      <div class="hidden lg:block relative">
+        {#if $popoverIndex !== undefined && $session.solves[$popoverIndex]}
+          {@const selectedIndex = $popoverIndex}
+          <Popover open={true}>
+            <div
+              class="absolute top-0 left-4 min-w-96 bg-white p-2 pt-1 z-[60] rounded-lg border border-black shadow-lg"
+            >
+              <SolveOptions
+                index={selectedIndex}
+                isPbSingle={$pbSingles[selectedIndex]}
+                isPbAo5={$pbAo5s[selectedIndex]}
+                deleteSolve={() => deleteSolve(selectedIndex)}
+              />
+            </div>
+          </Popover>
+        {/if}
       </div>
     </div>
   </div>
 </div>
 
-<svelte:window
-  on:click={() => {
-    if (!popoverHovered && $hoveredIndex === undefined) {
-      $popoverIndex = undefined;
-    }
-  }}
-/>
+<svelte:window on:click={onWindowClick} />

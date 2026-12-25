@@ -46,6 +46,12 @@ timerOption.subscribe((value: number) => {
 export let popoverIndex = writable<number | undefined>(undefined);
 export let hoveredIndex = writable<number | undefined>(undefined);
 
+// Mobile sidebar drawer open state
+export let sidebarOpen = writable<boolean>(false);
+
+// True while the timer is holding or actively running
+export let timerActive = writable<boolean>(false);
+
 /* ----- Derived stores ----- */
 export let session = derived([sessions, chosenSession], ([$sessions, $chosenSession]) => {
   return $sessions[$chosenSession];

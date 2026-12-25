@@ -5,9 +5,9 @@
 	let { children } = $props();
 </script>
 
-<div class="flex flex-col w-screen h-screen">
+<div class="flex flex-col w-full h-screen h-dvh overflow-hidden">
   <Header />
-  <div class="grow w-full overflow-y-scroll">
+  <div class="grow w-full min-h-0 overflow-hidden">
     {@render children()}
   </div>
 </div>

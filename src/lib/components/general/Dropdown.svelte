@@ -12,25 +12,34 @@
   } = $props();
 
   let open = $state(false);
-  let hovered = $state(false);
+  let containerEl: HTMLDivElement | null = $state(null);
+
+  const onWindowClick = (e: MouseEvent) => {
+    if (!open) return;
+    if (e.target instanceof Node && containerEl?.contains(e.target)) {
+      return;
+    }
+    open = false;
+  };
 </script>
 
-<div class="flex flex-col">
-  <!-- svelte-ignore a11y_mouse_events_have_key_events -->
+<div
+  bind:this={containerEl}
+  data-no-timer
+  data-popover-open={open ? "" : undefined}
+  class="flex flex-col"
+>
   <button
-    onclick={() => {
+    type="button"
+    class="touch-manipulation"
+    onclick={(e) => {
       open = !open;
-    }}
-    onmouseover={() => {
-      hovered = true;
-    }}
-    onmouseout={() => {
-      hovered = false;
+      e.currentTarget.blur();
     }}
   >
     {@render buttonContent(open)}
   </button>
-  <div class="relative">
+  <div class="relative z-50">
     <div class={`min-w-full absolute top-1 ${leftSide ? "right-0" : "left-0"}`}>
       {#if open}
         {@render dropdownContent(() => {
@@ -41,10 +50,4 @@
   </div>
 </div>
 
-<svelte:window
-  on:click={() => {
-    if (!hovered) {
-      open = false;
-    }
-  }}
-/>
+<svelte:window on:click={onWindowClick} />

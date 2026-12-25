@@ -1,6 +1,6 @@
 <script lang="ts">
   import { msToString, avgOfN, getAdjustedTime } from "$lib/helpers";
-  import { session, pbSingles, pbAo5s, popoverIndex, hoveredIndex } from "$lib/state";
+  import { session, pbSingles, pbAo5s, popoverIndex } from "$lib/state";
 
   let {
     index, // Index inside solves array of chosen session
@@ -13,25 +13,20 @@
   let isPbAo5 = $derived($pbAo5s[index]); // True if this is a PB Ao5
 </script>
 
-<!-- svelte-ignore a11y_mouse_events_have_key_events -->
 <div class="flex">
   <button
-    class="flex items-center"
-    onclick={() => {
+    type="button"
+    class="flex items-center touch-manipulation"
+    onclick={(e) => {
       if ($popoverIndex === index) {
         $popoverIndex = undefined;
       } else {
         $popoverIndex = index;
       }
-    }}
-    onmouseover={() => {
-      $hoveredIndex = index;
-    }}
-    onmouseout={() => {
-      $hoveredIndex = undefined;
+      e.currentTarget.blur();
     }}
   >
-    <div class={`w-full flex justify-end items-center ${$popoverIndex === index ? "bg-amber-200" : "hover:bg-amber-100"} font-mono text-right text-lg`}>
+    <div class={`w-full flex justify-end items-center ${$popoverIndex === index ? "bg-amber-200" : "hover:bg-amber-100 active:bg-amber-100"} font-mono text-right text-lg`}>
       <p class="min-w-10 text-sm mr-1">
         {$session.solves.length - index}
       </p>
@@ -44,4 +39,3 @@
     </div>
   </button>
 </div>
-

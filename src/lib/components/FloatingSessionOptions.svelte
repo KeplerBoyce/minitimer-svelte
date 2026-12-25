@@ -6,53 +6,55 @@
   import SessionOptions from "./SessionOptions.svelte";
 
   let settingsOpen = $state(false);
-  let buttonHovered = $state(false);
-  let popoverHovered = $state(false);
+  let settingsEl: HTMLDivElement | null = $state(null);
+
+  const onWindowClick = (e: MouseEvent) => {
+    if (!settingsOpen) return;
+    if (e.target instanceof Node && settingsEl?.contains(e.target)) {
+      return;
+    }
+    settingsOpen = false;
+  };
 </script>
 
-<div class="flex gap-3">
+<div data-no-timer class="flex gap-2 sm:gap-3 items-end justify-center">
   <div class="flex flex-col">
-    <h3 class="font-bold text-sm">
+    <h3 class="font-bold text-xs sm:text-sm">
       Session
     </h3>
     <SessionDropdown />
   </div>
 
   <div class="flex flex-col">
-    <h3 class="font-bold text-sm">
+    <h3 class="font-bold text-xs sm:text-sm">
       Puzzle
     </h3>
     <PuzzleDropdown />
   </div>
-  <!-- svelte-ignore a11y_mouse_events_have_key_events -->
-  <div class="flex flex-col">
+
+  <div
+    bind:this={settingsEl}
+    data-popover-open={settingsOpen ? "" : undefined}
+    class="flex flex-col"
+  >
     <button
-      class="w-8 h-8 mt-3 flex justify-center items-center"
-      onclick={() => {
+      type="button"
+      aria-label="Session settings"
+      aria-expanded={settingsOpen}
+      class="w-9 h-9 sm:w-8 sm:h-8 flex justify-center items-center touch-manipulation"
+      onclick={(e) => {
         settingsOpen = !settingsOpen;
-      }}
-      onmouseover={() => {
-        buttonHovered = true;
-      }}
-      onmouseout={() => {
-        buttonHovered = false;
+        e.currentTarget.blur();
       }}
     >
       <MaterialSymbolsSettingsOutlineRounded
-        class={`transition -z-10 ${settingsOpen ? "rotate-60" : "rotate-0"}`}
-        style="font-size: 30px"
+        class={`transition ${settingsOpen ? "rotate-60" : "rotate-0"}`}
+        style="font-size: 28px"
       />
     </button>
     <Popover open={settingsOpen}>
-      <!-- svelte-ignore a11y_no_static_element_interactions, a11y_mouse_events_have_key_events -->
       <div
-        class="absolute top-1 left-0 bg-white border border-black rounded-lg p-2"
-        onmouseover={() => {
-          popoverHovered = true;
-        }}
-        onmouseout={() => {
-          popoverHovered = false;
-        }}
+        class="absolute top-1 right-0 lg:left-0 lg:right-auto z-50 w-64 max-w-[calc(100vw-2rem)] bg-white border border-black rounded-lg p-3 sm:p-2 shadow-lg"
       >
         <SessionOptions
           close={() => {
@@ -64,10 +66,4 @@
   </div>
 </div>
 
-<svelte:window
-  on:click={() => {
-    if (!popoverHovered && !buttonHovered) {
-      settingsOpen = false;
-    }
-  }}
-/>
+<svelte:window on:click={onWindowClick} />

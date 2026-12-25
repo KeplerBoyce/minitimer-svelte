@@ -2,10 +2,10 @@
   import { session } from "$lib/state";
   import { avgOfN, getAdjustedTime, msToString, getBPA, getWPA } from "$lib/helpers";
 
-  const COL_CLASS = "flex flex-col items-center min-w-12";
-  const ROW_CLASS = "flex gap-6 justify-center items-center";
-  const HEADING_CLASS = "font-bold text-sm";
-  const TIME_CLASS = "text-xl";
+  const COL_CLASS = "flex flex-col items-center min-w-0 sm:min-w-12";
+  const HEADING_CLASS = "font-bold text-xs sm:text-sm";
+  const TIME_CLASS = "text-sm sm:text-xl tabular-nums";
+  const DIFF_BASE_CLASS = "text-xs sm:text-sm tabular-nums";
 
   const getBPAString = () => {
     const bpa = getBPA($session.solves);
@@ -13,7 +13,7 @@
       return "-";
     }
     return msToString(bpa);
-  }
+  };
 
   const getWPAString = () => {
     const wpa = getWPA($session.solves);
@@ -21,7 +21,7 @@
       return "-";
     }
     return msToString(wpa);
-  }
+  };
 
   const getMo3 = () => {
     if ($session.solves.length < 3) {
@@ -32,7 +32,7 @@
       .map(s => getAdjustedTime(s))
       .reduce((a, b) => a + b)
       / 3);
-  }
+  };
 
   const getMo3Diff = () => {
     if ($session.solves.length < 4) {
@@ -48,7 +48,7 @@
       .map(s => getAdjustedTime(s))
       .reduce((a, b) => a + b)
       / 3 - prevMo3;
-  }
+  };
 
   const getAoN = (n: number) => {
     const aoN = avgOfN($session.solves, 0, n);
@@ -56,7 +56,7 @@
       return "-";
     }
     return msToString(aoN);
-  }
+  };
 
   const getAoNDiff = (n: number) => {
     const prevAoN = avgOfN($session.solves, 1, n);
@@ -64,16 +64,16 @@
       return undefined;
     }
     return (avgOfN($session.solves, 0, n) ?? 0) - prevAoN;
-  }
+  };
 
   const getDiffClass = (diff: number | undefined) => {
     if (diff === undefined) {
-      return "";
+      return DIFF_BASE_CLASS;
     } else if (diff > 0) {
-      return "font-bold text-red-500";
+      return `${DIFF_BASE_CLASS} font-bold text-red-500`;
     }
-    return "font-bold text-emerald-500";
-  }
+    return `${DIFF_BASE_CLASS} font-bold text-emerald-500`;
+  };
 
   const getDiffString = (diff: number | undefined) => {
     if (diff === undefined) {
@@ -81,12 +81,12 @@
     } else if (diff > 0) {
       return `+${msToString(diff)}`;
     }
-      return `-${msToString(-diff)}`;
-  }
+    return `-${msToString(-diff)}`;
+  };
 </script>
 
-<div class="flex flex-col gap-3">
-  <div class={ROW_CLASS}>
+<div class="flex flex-col gap-2 sm:gap-3 w-full sm:w-auto items-center select-none">
+  <div class="flex gap-8 sm:gap-6 justify-center items-center">
     <div class={COL_CLASS}>
       <p class={HEADING_CLASS}>
         BPA
@@ -106,7 +106,7 @@
     </div>
   </div>
 
-  <div class={ROW_CLASS}>
+  <div class="grid grid-cols-5 gap-1 w-full max-w-md sm:flex sm:gap-6 sm:w-auto sm:max-w-none justify-center items-center">
     <div class={COL_CLASS}>
       <p class={HEADING_CLASS}>
         Mo3

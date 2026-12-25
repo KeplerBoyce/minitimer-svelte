@@ -3,26 +3,88 @@
   import FloatingSessionOptions from "$lib/components/FloatingSessionOptions.svelte";
   import Scramble from "$lib/components/Scramble.svelte";
   import Sidebar from "$lib/components/Sidebar.svelte";
+  import SolveOptions from "$lib/components/SolveOptions.svelte";
   import Timer from "$lib/components/Timer.svelte";
   import TimerOptions from "$lib/components/TimerOptions.svelte";
+  import { sessions, chosenSession, session, pbSingles, pbAo5s, popoverIndex, sidebarOpen } from "$lib/state";
+
+  let timerAreaEl: HTMLDivElement | null = $state(null);
+
+  const deleteSolve = (index: number) => {
+    $popoverIndex = undefined;
+    $sessions[$chosenSession].solves.splice(index, 1);
+    $sessions = $sessions;
+  };
 </script>
 
-<div class="p-4 pl-0 w-full h-full flex">
-  <div class="w-72">
+<div class="relative w-full h-full flex overflow-hidden lg:p-4 lg:pl-0">
+  <!-- Mobile backdrop for sidebar overlay (positioned below Header so toggle button stays in place) -->
+  {#if $sidebarOpen}
+    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+    <div
+      class="lg:hidden absolute inset-0 z-30 bg-black/40 cursor-default"
+      onclick={() => {
+        $sidebarOpen = false;
+        $popoverIndex = undefined;
+      }}
+    ></div>
+  {/if}
+
+  <!-- Sidebar: instant overlay below Header on <lg, docked column on lg+ -->
+  <div
+    class={`${$sidebarOpen ? "block" : "hidden"} absolute inset-y-0 left-0 z-40 py-3 lg:block lg:static lg:z-auto lg:w-72 lg:h-full lg:shrink-0 lg:py-0`}
+  >
     <Sidebar />
   </div>
-  <div class="grow min-w-min w-full lg:min-w-[735px] h-full flex flex-col justify-center items-center">
-    <div class="h-1/5 flex flex-col gap-4 items-center">
+
+  <!-- Main timer workspace -->
+  <div
+    bind:this={timerAreaEl}
+    class="grow min-w-0 w-full lg:min-w-[735px] h-full flex flex-col justify-between items-center px-3 py-2 sm:p-4 lg:p-0 overflow-hidden timer-touch-area"
+  >
+    <div class="shrink-0 w-full flex flex-col gap-2 sm:gap-3 lg:gap-4 items-center">
       <Scramble />
       <FloatingSessionOptions />
     </div>
-    <div class="grow flex flex-col justify-center items-center">
-      <Timer />
+
+    <div class="grow w-full flex flex-col justify-center items-center gap-3 sm:gap-4 min-h-0">
+      <Timer touchArea={timerAreaEl} />
       <TimerOptions />
     </div>
-    <div class="h-1/5 flex items-end">
+
+    <div class="shrink-0 w-full flex justify-center items-end pb-1 sm:pb-0">
       <AverageInfo />
     </div>
   </div>
-  <div class="w-0 lg:w-72 h-full shrink"></div>
+
+  <!-- Desktop right balance spacer -->
+  <div class="hidden lg:block w-72 h-full shrink"></div>
 </div>
+
+<!-- Mobile/tablet centered modal for solve details (rendered outside transformed drawer) -->
+{#if $popoverIndex !== undefined && $session.solves[$popoverIndex]}
+  {@const selectedIndex = $popoverIndex}
+  <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+  <div
+    data-solve-modal
+    data-no-timer
+    class="lg:hidden fixed inset-0 z-[70] bg-black/40 flex items-center justify-center p-4"
+    onclick={(e) => {
+      if (e.target === e.currentTarget) {
+        $popoverIndex = undefined;
+      }
+    }}
+  >
+    <div class="w-full max-w-md max-h-[85dvh] overflow-y-auto bg-white p-3 rounded-xl border border-black shadow-2xl">
+      <SolveOptions
+        index={selectedIndex}
+        isPbSingle={$pbSingles[selectedIndex]}
+        isPbAo5={$pbAo5s[selectedIndex]}
+        deleteSolve={() => deleteSolve(selectedIndex)}
+        close={() => {
+          $popoverIndex = undefined;
+        }}
+      />
+    </div>
+  </div>
+{/if}
