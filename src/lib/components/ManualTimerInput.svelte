@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { addSolve, chosenSession, popoverIndex, sidebarOpen } from "$lib/state";
+  import { addSolve, chosenSession, generateScrambleForCube, popoverIndex, session, sidebarOpen } from "$lib/state";
   import {
     MAX_TYPED_TIME_DIGITS,
     formatTypedDigits,
@@ -61,11 +61,15 @@
   };
 
   const submitTime = () => {
+    if (digits.length === 0) {
+      generateScrambleForCube($session.cube);
+      invalid = false;
+      inputEl?.focus();
+      return;
+    }
     const parsed = parseTypedDigitsToMs(digits);
     if (!parsed.valid) {
-      if (digits.length > 0) {
-        invalid = true;
-      }
+      invalid = true;
       return;
     }
     addSolve(parsed.ms);
@@ -149,8 +153,8 @@
       e.preventDefault();
       inputEl?.focus();
       backspaceDigit();
-    } else if (e.key === "Enter" && digits.length > 0) {
-      if (e.target instanceof Element && e.target.closest("button, a")) return;
+    } else if (e.key === "Enter") {
+      if (e.target instanceof Element && e.target.closest('button, a, [role="button"]')) return;
       e.preventDefault();
       inputEl?.focus();
       submitTime();
@@ -204,10 +208,9 @@
     />
 
     <Button
-      aria-label="Submit solve time"
-      title="Submit (Enter)"
+      aria-label={digits.length === 0 ? "Next scramble" : "Submit solve time"}
+      title={digits.length === 0 ? "Next scramble (Enter)" : "Submit (Enter)"}
       blurOnClick={false}
-      disabled={digits.length === 0}
       class="w-9 h-9 shrink-0 flex lg:hidden items-center justify-center"
       onclick={submitTime}
     >
