@@ -6,10 +6,10 @@
 
 <Dropdown
   ariaLabel="Select session"
-  buttonClass="h-9 sm:h-8 flex items-center justify-between gap-1 min-w-24 max-w-32 sm:max-w-44 pl-2.5 pr-1 text-sm sm:text-base"
+  buttonClass="h-9 flex items-center justify-between gap-1 min-w-24 max-w-32 sm:max-w-44 pl-2.5 pr-1 text-sm sm:text-base"
 >
   {#snippet buttonContent(open)}
-    <span class="overflow-hidden text-ellipsis whitespace-nowrap">
+    <span class="overflow-hidden text-ellipsis whitespace-nowrap font-bold text-sm">
       {$session.name}
     </span>
     <MaterialSymbolsKeyboardArrowDownRounded

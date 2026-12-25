@@ -28,7 +28,7 @@ export const msToString = (ms: number) => {
     str += "00:";
   }
   if (secs) {
-    if (mins) {
+    if (mins || hours) {
       if (secs > 9) {
         str += `${secs}.`;
       } else {
@@ -201,3 +201,53 @@ export const getWPA = (solves: Solve[]) => {
   const fastest = Math.min(...times);
   return (times.reduce((a, b) => a + b) - fastest) / 3;
 }
+
+export const MAX_TYPED_TIME_DIGITS = 8;
+
+export const normalizeTypedDigits = (raw: string): string => {
+  return raw.replace(/\D/g, "").replace(/^0+/, "").slice(0, MAX_TYPED_TIME_DIGITS);
+};
+
+export const formatTypedDigits = (digits: string): string => {
+  const clean = normalizeTypedDigits(digits);
+  if (clean.length === 0) return "";
+  if (clean.length === 1) return `0.0${clean}`;
+  if (clean.length === 2) return `0.${clean}`;
+  if (clean.length <= 4) {
+    return `${clean.slice(0, -2)}.${clean.slice(-2)}`;
+  }
+  if (clean.length <= 6) {
+    return `${clean.slice(0, -4)}:${clean.slice(-4, -2)}.${clean.slice(-2)}`;
+  }
+  return `${clean.slice(0, -6)}:${clean.slice(-6, -4)}:${clean.slice(-4, -2)}.${clean.slice(-2)}`;
+};
+
+export type ParsedTypedTime =
+  | { valid: true; ms: number; formatted: string }
+  | { valid: false; error: string };
+
+export const parseTypedDigitsToMs = (digits: string): ParsedTypedTime => {
+  const clean = normalizeTypedDigits(digits);
+  if (clean.length === 0) {
+    return { valid: false, error: "Enter a time greater than 0.00" };
+  }
+
+  const hundredths = parseInt(clean.slice(-2), 10);
+  const secs = clean.length > 2 ? parseInt(clean.slice(-4, -2), 10) : 0;
+  const mins = clean.length > 4 ? parseInt(clean.slice(-6, -4), 10) : 0;
+  const hours = clean.length > 6 ? parseInt(clean.slice(0, -6), 10) : 0;
+
+  if (clean.length > 4 && secs >= 60) {
+    return { valid: false, error: "Seconds must be under 60" };
+  }
+  if (clean.length > 6 && mins >= 60) {
+    return { valid: false, error: "Minutes must be under 60" };
+  }
+
+  const ms = ((hours * 60 + mins) * 60 + secs) * 1000 + hundredths * 10;
+  return {
+    valid: true,
+    ms,
+    formatted: msToString(ms),
+  };
+};

@@ -7,6 +7,8 @@
   import MaterialSymbolsAddRounded from "~icons/material-symbols/add-rounded";
   import SessionOptions from "./SessionOptions.svelte";
   import NewSessionModal from "./NewSessionModal.svelte";
+  import { inputMode, timerActive } from "$lib/state";
+  import type { TimerInputMode } from "$lib/types";
 
   let settingsOpen = $state(false);
   let createModalOpen = $state(false);
@@ -16,6 +18,11 @@
   const openCreateModal = () => {
     settingsOpen = false;
     createModalOpen = true;
+  };
+
+  const setInputMode = (mode: TimerInputMode) => {
+    if ($timerActive || $inputMode === mode) return;
+    $inputMode = mode;
   };
 
   const onWindowClick = (e: MouseEvent) => {
@@ -36,13 +43,13 @@
   };
 </script>
 
-<div data-no-timer class="relative flex flex-col gap-0.5 items-start">
-  <div class="flex items-center gap-1.5">
+<div data-no-timer class="relative flex flex-col gap-0.5 items-center">
+  <div class="flex flex-wrap items-center justify-center gap-1.5">
     <SessionDropdown />
     <Button
       aria-label="Create new session"
       title="Create new session"
-      class="h-9 sm:h-8 pl-1 pr-2.5 flex items-center gap-0.5 font-bold text-sm whitespace-nowrap"
+      class="h-9 pl-1 pr-2.5 flex items-center gap-0.5 font-bold text-sm whitespace-nowrap"
       onclick={openCreateModal}
     >
       <MaterialSymbolsAddRounded style="font-size: 18px" />
@@ -55,7 +62,7 @@
       title="Session settings"
       aria-expanded={settingsOpen}
       active={settingsOpen}
-      class="w-9 h-9 sm:w-8 sm:h-8 flex justify-center items-center"
+      class="w-9 h-9 flex justify-center items-center"
       onclick={() => {
         settingsOpen = !settingsOpen;
       }}
@@ -65,6 +72,47 @@
         style="font-size: 20px"
       />
     </Button>
+
+    <div
+      role="group"
+      aria-label="Timer input mode"
+      class="ml-2 h-7 inline-flex items-center rounded-lg border border-line bg-control overflow-hidden divide-x divide-line"
+    >
+      <button
+        type="button"
+        aria-label="Spacebar timer mode"
+        aria-pressed={$inputMode === "timer"}
+        title="Spacebar timer"
+        class={`px-2 h-full text-sm font-bold flex justify-center items-center transition-colors duration-150 touch-manipulation ${
+          $inputMode === "timer"
+            ? "bg-accent"
+            : "hover:bg-accent-hover active:bg-accent"
+        }`}
+        onclick={(e) => {
+          setInputMode("timer");
+          e.currentTarget.blur();
+        }}
+      >
+        Timer
+      </button>
+      <button
+        type="button"
+        aria-label="Typing input mode"
+        aria-pressed={$inputMode === "typing"}
+        title="Type times (Stackmat)"
+        class={`px-2 h-full text-sm font-bold flex justify-center items-center transition-colors duration-150 touch-manipulation ${
+          $inputMode === "typing"
+            ? "bg-accent"
+            : "hover:bg-accent-hover active:bg-accent"
+        }`}
+        onclick={(e) => {
+          setInputMode("typing");
+          e.currentTarget.blur();
+        }}
+      >
+        Typing
+      </button>
+    </div>
   </div>
 
   <div class="absolute top-full mt-1.5 left-1/2 -translate-x-1/2 z-50 w-80 max-w-[calc(100vw-2rem)] pointer-events-none">

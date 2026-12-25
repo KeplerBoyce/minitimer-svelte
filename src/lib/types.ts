@@ -18,6 +18,9 @@ export type CubeType = "2x2" | "3x3" | "4x4" | "5x5" | "6x6" | "7x7"
 // Time modifier for tracking +2s and DNFs
 export type TimeMod = "None" | "+2" | "DNF";
 
+// Timer entry mode: spacebar/touch stopwatch or stackmat typing input
+export type TimerInputMode = "timer" | "typing";
+
 // Types for a list of times when printing average of N solves
 export type AoNTime = {
   time: string,

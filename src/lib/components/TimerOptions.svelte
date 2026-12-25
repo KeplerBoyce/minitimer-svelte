@@ -1,59 +1,61 @@
 <script lang="ts">
-  import type { SvelteComponent } from "svelte";
-  import ToggleButton from "./general/ToggleButton.svelte";
-  import { sessions, chosenSession, session, timerOption } from "$lib/state";
+  import Button from "./general/Button.svelte";
+  import { sessions, chosenSession, session, timerOption, timerActive, deleteLastSolve } from "$lib/state";
+  import type { TimeMod } from "$lib/types";
 
-  // Bindings for the toggle buttons to allow each one to deselect the others on click
-  let noneBinding: SvelteComponent;
-  let plus2Binding: SvelteComponent;
-  let dnfBinding: SvelteComponent;
+  let hasSolves = $derived($session.solves.length > 0);
+  let lastMod = $derived<TimeMod>(hasSolves ? $session.solves[0].timeMod : "None");
+
+  const togglePenalty = (penalty: "+2" | "DNF") => {
+    if ($timerActive || !hasSolves) return;
+    const nextMod: TimeMod = lastMod === penalty ? "None" : penalty;
+    $timerOption = nextMod === "+2" ? 1 : nextMod === "DNF" ? 2 : 0;
+    $sessions[$chosenSession].solves[0].timeMod = nextMod;
+    $sessions = $sessions;
+  };
 </script>
 
-<div class="flex flex-col gap-1.5 sm:gap-2 items-center">
-  <p class="italic text-xs sm:text-base select-none">
-    Previous solve deductions:
-  </p>
-  <div data-no-timer class="flex gap-2">
-    <ToggleButton bind:this={noneBinding} on={$timerOption === 0} callback={() => {
-      $timerOption = 0;
-      if ($session.solves.length > 0) {
-        $sessions[$chosenSession].solves[0].timeMod = "None";
-        $sessions = $sessions;
-      }
-    }}>
-      {#snippet content()}
-        <p class="px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base">
-          None
-        </p>
-      {/snippet}
-    </ToggleButton>
+<div data-no-timer class="flex items-center gap-2">
+  <Button
+    aria-pressed={hasSolves && lastMod === "+2"}
+    active={hasSolves && lastMod === "+2"}
+    disabled={!hasSolves}
+    class="px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base"
+    onclick={() => togglePenalty("+2")}
+    onkeydown={(e) => {
+      if (e.key === " ") e.preventDefault();
+    }}
+  >
+    +2
+  </Button>
 
-    <ToggleButton bind:this={plus2Binding} on={$timerOption === 1} callback={() => {
-      $timerOption = 1;
-      if ($session.solves.length > 0) {
-        $sessions[$chosenSession].solves[0].timeMod = "+2";
-        $sessions = $sessions;
-      }
-    }}>
-      {#snippet content()}
-        <p class="px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base">
-          +2
-        </p>
-      {/snippet}
-    </ToggleButton>
+  <Button
+    aria-pressed={hasSolves && lastMod === "DNF"}
+    active={hasSolves && lastMod === "DNF"}
+    disabled={!hasSolves}
+    class="px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base"
+    onclick={() => togglePenalty("DNF")}
+    onkeydown={(e) => {
+      if (e.key === " ") e.preventDefault();
+    }}
+  >
+    DNF
+  </Button>
 
-    <ToggleButton bind:this={dnfBinding} on={$timerOption === 2} callback={() => {
-      $timerOption = 2;
-      if ($session.solves.length > 0) {
-        $sessions[$chosenSession].solves[0].timeMod = "DNF";
-        $sessions = $sessions;
-      }
-    }}>
-      {#snippet content()}
-        <p class="px-3.5 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base">
-          DNF
-        </p>
-      {/snippet}
-    </ToggleButton>
-  </div>
+  <Button
+    variant="danger"
+    aria-label="Delete previous solve"
+    title="Delete previous solve"
+    disabled={!hasSolves}
+    class="px-3 py-1.5 sm:px-2 sm:py-1 text-sm sm:text-base flex items-center gap-1"
+    onclick={() => {
+      if ($timerActive) return;
+      deleteLastSolve();
+    }}
+    onkeydown={(e) => {
+      if (e.key === " ") e.preventDefault();
+    }}
+  >
+    Delete Last
+  </Button>
 </div>

@@ -1,7 +1,7 @@
 import { browser } from "$app/environment";
 import { derived, get, writable } from "svelte/store";
 import { CUBE_TYPE_MAP, DEFAULT_SESSIONS, SG } from "./consts";
-import { type CubeType, type Session } from "./types";
+import { type CubeType, type Session, type TimeMod, type TimerInputMode } from "./types";
 import { getPbAvgsOfN } from "./helpers";
 
 
@@ -51,6 +51,19 @@ export let sidebarOpen = writable<boolean>(false);
 
 // True while the timer is holding or actively running
 export let timerActive = writable<boolean>(false);
+
+// Timer input mode ("timer" | "typing"), synced with localStorage
+const getInitialInputMode = (): TimerInputMode => {
+  if (!browser) return "timer";
+  const stored = localStorage.getItem("inputMode");
+  return stored === "typing" ? "typing" : "timer";
+};
+
+export let inputMode = writable<TimerInputMode>(getInitialInputMode());
+inputMode.subscribe((value: TimerInputMode) => {
+  if (!browser) return;
+  localStorage.setItem("inputMode", value);
+});
 
 // Theme ("light" | "dark"), synced with <html>.dark and localStorage
 export type Theme = "light" | "dark";
@@ -105,6 +118,55 @@ export const getNextSessionName = (existingSessions: Session[] = get(sessions)):
 
 export const generateScrambleForCube = (cube: CubeType) => {
   scramble.set(SG.setType(CUBE_TYPE_MAP[cube]).get(1)[0].scramble_string);
+};
+
+export const addSolve = (time: number, timeMod: TimeMod = "None", timestamp: Date = new Date()) => {
+  const currentIndex = get(chosenSession);
+  const currentScramble = get(scramble);
+  const nextTimerOption = timeMod === "+2" ? 1 : timeMod === "DNF" ? 2 : 0;
+  timerOption.set(nextTimerOption);
+  sessions.update((list) => {
+    if (!list[currentIndex]) return list;
+    list[currentIndex] = {
+      ...list[currentIndex],
+      solves: [
+        {
+          scramble: currentScramble,
+          time,
+          timeMod,
+          timestamp,
+        },
+        ...list[currentIndex].solves,
+      ],
+    };
+    return [...list];
+  });
+  const current = get(sessions)[currentIndex];
+  if (current) {
+    generateScrambleForCube(current.cube);
+  }
+};
+
+export const deleteLastSolve = () => {
+  const currentIndex = get(chosenSession);
+  const list = get(sessions);
+  if (!list[currentIndex] || list[currentIndex].solves.length === 0) return;
+
+  popoverIndex.set(undefined);
+  hoveredIndex.set(undefined);
+
+  const nextSolves = list[currentIndex].solves.slice(1);
+  sessions.update((all) => {
+    if (!all[currentIndex]) return all;
+    all[currentIndex] = {
+      ...all[currentIndex],
+      solves: nextSolves,
+    };
+    return [...all];
+  });
+
+  const nextMod = nextSolves[0]?.timeMod;
+  timerOption.set(nextMod === "+2" ? 1 : nextMod === "DNF" ? 2 : 0);
 };
 
 const resetActiveSolveUi = () => {

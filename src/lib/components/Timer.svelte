@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { scramble, sessions, chosenSession, session, timerOption, sidebarOpen, popoverIndex, timerActive } from "$lib/state";
-  import { CUBE_TYPE_MAP, SG } from "$lib/consts";
+  import { addSolve, sidebarOpen, popoverIndex, timerActive } from "$lib/state";
 
   let {
     touchArea = null,
@@ -23,10 +22,6 @@
 
   const MOVE_CANCEL_PX = 15;
 
-  const genScramble = () => {
-    $scramble = SG.setType(CUBE_TYPE_MAP[$session.cube]).get(1)[0].scramble_string;
-  };
-
   const isInteractiveTarget = (target: EventTarget | null): boolean => {
     if (!(target instanceof Element)) return false;
     return Boolean(
@@ -47,17 +42,8 @@
     stopped = true;
     holding = true;
     ready = false;
-    // Reset selected timer option to "none"
-    $timerOption = 0;
-    // Add solve to session
     stopTime = Date.now();
-    $sessions[$chosenSession].solves = [{
-      scramble: $scramble,
-      time: stopTime - startTime,
-      timeMod: "None",
-      timestamp: new Date(stopTime),
-    }, ...$sessions[$chosenSession].solves];
-    genScramble();
+    addSolve(stopTime - startTime, "None", new Date(stopTime));
   };
 
   const onKeyDown = (e: KeyboardEvent) => {
@@ -191,6 +177,9 @@
   // Sync timerActive store
   $effect(() => {
     $timerActive = running || holding;
+    return () => {
+      $timerActive = false;
+    };
   });
 
   // Set timer as ready when held long enough

@@ -7,8 +7,9 @@
   import Sidebar from "$lib/components/Sidebar.svelte";
   import SolveOptions from "$lib/components/SolveOptions.svelte";
   import Timer from "$lib/components/Timer.svelte";
+  import ManualTimerInput from "$lib/components/ManualTimerInput.svelte";
   import TimerOptions from "$lib/components/TimerOptions.svelte";
-  import { sessions, chosenSession, session, pbSingles, pbAo5s, popoverIndex, sidebarOpen } from "$lib/state";
+  import { sessions, chosenSession, session, pbSingles, pbAo5s, popoverIndex, sidebarOpen, inputMode } from "$lib/state";
 
   let timerAreaEl: HTMLDivElement | null = $state(null);
 
@@ -47,7 +48,7 @@
   <!-- Main timer workspace -->
   <div
     bind:this={timerAreaEl}
-    class="grow min-w-0 w-full lg:min-w-[735px] h-full flex flex-col justify-between items-center px-3 py-2 sm:p-4 lg:p-0 overflow-hidden timer-touch-area"
+    class={`grow min-w-0 w-full lg:min-w-[735px] h-full flex flex-col justify-between items-center px-3 py-2 sm:p-4 lg:p-0 overflow-hidden ${$inputMode === "timer" ? "timer-touch-area" : ""}`}
   >
     <div class="shrink-0 w-full flex flex-col gap-2 sm:gap-3 lg:gap-4 items-center">
       <Scramble />
@@ -55,7 +56,11 @@
     </div>
 
     <div class="grow w-full flex flex-col justify-center items-center gap-3 sm:gap-4 min-h-0">
-      <Timer touchArea={timerAreaEl} />
+      {#if $inputMode === "typing"}
+        <ManualTimerInput />
+      {:else}
+        <Timer touchArea={timerAreaEl} />
+      {/if}
       <TimerOptions />
     </div>
 
