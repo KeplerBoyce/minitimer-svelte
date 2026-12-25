@@ -33,9 +33,13 @@
     ></div>
   {/if}
 
-  <!-- Sidebar: instant overlay below Header on <lg, docked column on lg+ -->
+  <!-- Sidebar: animated overlay below Header on <lg, docked column on lg+ -->
   <div
-    class={`${$sidebarOpen ? "block" : "hidden"} absolute inset-y-0 left-0 z-40 py-3 lg:block lg:static lg:z-auto lg:w-72 lg:h-full lg:shrink-0 lg:py-0`}
+    class={`absolute inset-y-0 left-0 z-40 py-3 transition-[opacity,translate,visibility] duration-150 ease-out ${
+      $sidebarOpen
+        ? "opacity-100 translate-x-0 pointer-events-auto visible"
+        : "opacity-0 -translate-x-4 pointer-events-none invisible"
+    } lg:static lg:z-auto lg:w-72 lg:h-full lg:shrink-0 lg:py-0 lg:opacity-100 lg:translate-none lg:pointer-events-auto lg:visible lg:transition-none`}
   >
     <Sidebar />
   </div>

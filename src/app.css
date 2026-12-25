@@ -3,14 +3,14 @@
 
 @theme {
   --color-bg: var(--color-white);
-  --color-surface: var(--color-neutral-50);
-  --color-control: var(--color-slate-200);
-  --color-text: var(--color-black);
-  --color-line: var(--color-black);
+  --color-surface: var(--color-zinc-50);
+  --color-control: var(--color-zinc-200);
+  --color-text: var(--color-zinc-900);
+  --color-line: var(--color-zinc-400);
   --color-accent: var(--color-indigo-200);
   --color-accent-hover: var(--color-indigo-100);
-  --color-danger: var(--color-red-200);
-  --color-danger-hover: var(--color-red-100);
+  --color-danger: var(--color-red-300);
+  --color-danger-hover: var(--color-red-200);
   --color-pb: var(--color-sky-500);
   --color-diff-red: var(--color-red-500);
   --color-diff-green: var(--color-emerald-500);
@@ -22,11 +22,11 @@
 
 :root.dark {
   color-scheme: dark;
-  --color-bg: var(--color-neutral-900);
-  --color-surface: var(--color-neutral-800);
-  --color-control: var(--color-neutral-700);
-  --color-text: var(--color-neutral-100);
-  --color-line: var(--color-neutral-600);
+  --color-bg: var(--color-zinc-900);
+  --color-surface: var(--color-zinc-800);
+  --color-control: var(--color-zinc-700);
+  --color-text: var(--color-zinc-100);
+  --color-line: var(--color-zinc-600);
   --color-accent: var(--color-indigo-600);
   --color-accent-hover: var(--color-indigo-800);
   --color-danger: var(--color-red-600);
