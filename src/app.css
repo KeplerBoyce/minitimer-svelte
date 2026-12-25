@@ -35,6 +35,11 @@
     color: var(--color-text);
     transition: background-color 200ms ease, color 200ms ease;
   }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 .timer-touch-area {
